@@ -99,7 +99,6 @@
   --sans-display: 'Inter Tight', 'Inter', 'Inter Fallback', 'Noto Sans Symbols', 'Noto Sans Symbols 2', 'Noto Sans Math', 'Noto Sans Bamum', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', system-ui, sans-serif;  /* font-stack · knowledge/system/specifications/text/typography.md */
   --script: 'Bad Script', 'Marck Script', cursive;  /* font-stack · knowledge/system/specifications/text/typography.md */
   --scroll-anchor-offset: calc(var(--chrome-clear, calc(var(--touch-min) + var(--sp-5))) + var(--sp-2));  /* length · knowledge/system/specifications/text/site.md */
-  --serif-quote: 'Cormorant Garamond', 'Inter', 'Inter Fallback', 'Noto Sans Symbols', 'Noto Sans Symbols 2', 'Noto Sans Math', Georgia, serif;  /* font-stack · knowledge/system/specifications/text/typography.md */
   --sheet-filter: none;  /* filter · knowledge/system/specifications/text/interface.md */
   --sp-1: 0.50rem;  /* length · knowledge/system/specifications/text/site.md */
   --sp-2: 0.75rem;  /* length · knowledge/system/specifications/text/site.md */

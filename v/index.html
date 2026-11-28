@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow,noarchive" name="robots"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="0; url=/vigil/" http-equiv="refresh"/>
+<title>Монитор защищенности</title>
+<style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f6f8fa; color: #1f2328;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0d1117; color: #e6edf3; }
+    }
+    a { color: inherit; text-decoration: underline; }
+  </style>
+<script>
+    (function() {
+      var t = '/vigil/' + location.search + location.hash;
+      try { location.replace(t); } catch (_) { location.href = t; }
+    })();
+  </script>
+</head>
+<body>
+<p>Перенаправление в <a href="/vigil/">Монитор защищенности</a>…</p>
+</body>
+</html>

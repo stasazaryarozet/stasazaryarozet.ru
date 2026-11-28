@@ -1658,9 +1658,61 @@
     });
   }
 
+  /* Упреждающая фоновая предзагрузка и декодирование иллюстраций без потери качества (R4):
+     пороги (`data-predecode-margin`, `data-predecode-batch`) приходят декларативно из Спеки через `#doc`,
+     без жёстко зашитых чисел в коде. Функциональное разбиение на волны + единая точка I/O `warm(im)`. */
+  function armProactiveImagePredecode() {
+    var docEl = document.getElementById('doc');
+    if (!docEl) return;
+    var imgs = Array.prototype.slice.call(docEl.querySelectorAll('img'));
+    if (!imgs.length) return;
+    var marginPx = Number(docEl.getAttribute('data-predecode-margin')) || 2400;
+    var batchSize = Math.max(1, Number(docEl.getAttribute('data-predecode-batch')) || 4);
+    var chunk = function (xs, n) {
+      return xs.length ? [xs.slice(0, n)].concat(chunk(xs.slice(n), n)) : [];
+    };
+    var warm = function (im) {
+      if (!im || im.dataset.prewarmed) return Promise.resolve();
+      im.dataset.prewarmed = '1';
+      try { im.loading = 'eager'; } catch (e) {}
+      return typeof im.decode === 'function' ? im.decode().catch(function () {}) : Promise.resolve();
+    };
+    var eagerImgs = imgs.filter(function (im) { return im.getAttribute('loading') === 'eager'; });
+    var lazyImgs = imgs.filter(function (im) { return im.getAttribute('loading') !== 'eager'; });
+    eagerImgs.forEach(warm);
+    if (typeof IntersectionObserver !== 'undefined' && lazyImgs.length) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.filter(function (en) { return en.isIntersecting; }).forEach(function (en) {
+          io.unobserve(en.target);
+          warm(en.target);
+        });
+      }, { rootMargin: marginPx + 'px 0px' });
+      lazyImgs.forEach(function (im) { io.observe(im); });
+    }
+    var scheduleIdle = function (fn) {
+      return new Promise(function (resolve) {
+        var run = function () { fn().then(resolve); };
+        if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(run);
+        else setTimeout(run, 120);
+      });
+    };
+    var startWaves = function () {
+      chunk(lazyImgs, batchSize).reduce(function (chain, wave) {
+        return chain.then(function () {
+          return scheduleIdle(function () {
+            return Promise.all(wave.map(warm));
+          });
+        });
+      }, Promise.resolve());
+    };
+    if (document.readyState === 'complete') startWaves();
+    else window.addEventListener('load', startWaves, { once: true });
+  }
+
   function ready() {
     restore(); armWorksheets(); rateButtons(); armQuotes(); revealMetered(); armResumeLinks(); armSectionTracking();
     armChapterWheelScroll(); armFullscreen(); armTocDrawer(); armReturnToReading(); armReadingProgress();
+    armProactiveImagePredecode();
     document.querySelectorAll('video[data-recover-backoff]').forEach(recoverable);
     if (document.readyState === 'complete') armLazyAudioMeta();
     else window.addEventListener('load', armLazyAudioMeta, { once: true });
