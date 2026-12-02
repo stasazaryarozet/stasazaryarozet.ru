@@ -22,7 +22,7 @@
   --band-cut-sm: clamp(1.0rem, 0.6rem + 1.1vw, 2.0rem);  /* length · knowledge/system/specifications/text/site.md */
   --baseline: 1.6925rem;  /* length · knowledge/system/specifications/text/typography.md */
   --bg: #faf9f7;  /* color · knowledge/people/azaryarozet/site/_design.yaml */
-  --breakpoint: 880px;  /* length · knowledge/system/specifications/text/site.md */
+  --breakpoint: 55rem;  /* length · knowledge/system/specifications/text/site.md */
   --chip-bg: #efece7;  /* color · knowledge/people/azaryarozet/site/_design.yaml */
   --chip-ink: #3d3a35;  /* color · knowledge/people/azaryarozet/site/_design.yaml */
   --disclose-gap: 0.35em;  /* length · knowledge/system/specifications/text/interface.md */
@@ -196,6 +196,10 @@
     -webkit-hyphens: manual;  /* law · :root .value th · @floor · Inv-TYPO-hyphenation-per-language */
     hyphens: manual;  /* law · :root .value th · @floor · Inv-TYPO-hyphenation-per-language */
   }
+  :root :is(#doc .staccato-list, #doc [data-syn='paren'], #doc .specimen-name, #doc [data-role='labeled_rows'] .row-badge) {
+    -webkit-hyphens: manual;  /* law · :root :is(#doc .staccato-list, #doc [data-syn='paren'], #doc .specimen-name, #doc [data-role='labeled_rows'] .row-badge) · @floor · Inv-TYPO-hyphenation-per-language */
+    hyphens: manual;  /* law · :root :is(#doc .staccato-list, #doc [data-syn='paren'], #doc .specimen-name, #doc [data-role='labeled_rows'] .row-badge) · @floor · Inv-TYPO-hyphenation-per-language */
+  }
   :root :is(#doc > header, #doc > header :is(h1, h2), #doc-contents, [data-role='strophe']) {
     -webkit-hyphens: manual;  /* law · :root :is(#doc > header, #doc > header :is(h1, h2), #doc-contents, [data-role='strophe']) · @floor · Inv-TYPO-hyphenation-per-language */
     hyphens: manual;  /* law · :root :is(#doc > header, #doc > header :is(h1, h2), #doc-contents, [data-role='strophe']) · @floor · Inv-TYPO-hyphenation-per-language */
@@ -241,8 +245,8 @@
   [data-case="upper"] {
     letter-spacing: var(--tracking-caps);  /* law · [data-case="upper"] · @owner · Inv-TYPO-consistent-tracking-caps */
   }
-  button:not([data-case="plain"]), [role="button"]:not(blockquote):not([data-case="plain"]), input:is([type="button"], [type="submit"], [type="reset"]):not([data-case="plain"]), details > summary:not([data-case="plain"]), :is(a, button).cta:not([data-case="plain"]), a.button:not([data-case="plain"]) {
-    letter-spacing: var(--tracking-caps-mid);  /* law · button:not([data-case="plain"]), [role="button"]:not(blockquote):not([data-case="plain"]), input:is([type="button"], [type="submit"], [type="reset"]):not([data-case="plain"]), details > summary:not([data-case="plain"]), :is(a, button).cta:not([data-case="plain"]), a.button:not([data-case="plain"]) · @owner · Inv-TYPO-consistent-tracking-caps */
+  button:not([data-case="plain"]), [role="button"]:not(blockquote):not([data-role="zoom"]):not([data-case="plain"]), input:is([type="button"], [type="submit"], [type="reset"]):not([data-case="plain"]), details > summary:not([data-case="plain"]), :is(a, button).cta:not([data-case="plain"]), a.button:not([data-case="plain"]), .offer-cta > a:not([data-case="plain"]) {
+    letter-spacing: var(--tracking-caps-mid);  /* law · button:not([data-case="plain"]), [role="button"]:not(blockquote):not([data-role="zoom"]):not([data-case="plain"]), input:is([type="button"], [type="submit"], [type="reset"]):not([data-case="plain"]), details > summary:not([data-case="plain"]), :is(a, button).cta:not([data-case="plain"]), a.button:not([data-case="plain"]), .offer-cta > a:not([data-case="plain"]) · @owner · Inv-TYPO-consistent-tracking-caps */
   }
 }
 @layer form {
@@ -263,7 +267,7 @@
   [data-case="upper"] {
     text-transform: uppercase;  /* law · [data-case="upper"] · @form · Inv-TYPO-heading-case-by-depth */
   }
-  button:not([data-case="plain"]), [role="button"]:not(blockquote):not([data-case="plain"]), input:is([type="button"], [type="submit"], [type="reset"]):not([data-case="plain"]), details > summary:not([data-case="plain"]), :is(a, button).cta:not([data-case="plain"]), a.button:not([data-case="plain"]) {
-    text-transform: uppercase;  /* law · button:not([data-case="plain"]), [role="button"]:not(blockquote):not([data-case="plain"]), input:is([type="button"], [type="submit"], [type="reset"]):not([data-case="plain"]), details > summary:not([data-case="plain"]), :is(a, button).cta:not([data-case="plain"]), a.button:not([data-case="plain"]) · @form · Inv-TYPO-control-buttons-upper */
+  button:not([data-case="plain"]), [role="button"]:not(blockquote):not([data-role="zoom"]):not([data-case="plain"]), input:is([type="button"], [type="submit"], [type="reset"]):not([data-case="plain"]), details > summary:not([data-case="plain"]), :is(a, button).cta:not([data-case="plain"]), a.button:not([data-case="plain"]), .offer-cta > a:not([data-case="plain"]) {
+    text-transform: uppercase;  /* law · button:not([data-case="plain"]), [role="button"]:not(blockquote):not([data-role="zoom"]):not([data-case="plain"]), input:is([type="button"], [type="submit"], [type="reset"]):not([data-case="plain"]), details > summary:not([data-case="plain"]), :is(a, button).cta:not([data-case="plain"]), a.button:not([data-case="plain"]), .offer-cta > a:not([data-case="plain"]) · @form · Inv-TYPO-control-buttons-upper */
   }
 }
