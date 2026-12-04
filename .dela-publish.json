@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T23:51:15+00:00",
+ "at": "2026-12-04T10:19:52+00:00",
  "domain": [
   ".state/engage/azaryarozet/slots.json",
   "config/code_dirs.txt",
@@ -324,6 +324,7 @@
   "knowledge/system/specifications/provider/yandex.md",
   "knowledge/system/specifications/provider/zoom.md",
   "knowledge/system/specifications/reachability-graph.md",
+  "knowledge/system/specifications/reader.md",
   "knowledge/system/specifications/realizer-derivation.md",
   "knowledge/system/specifications/recognition.md",
   "knowledge/system/specifications/record-grammar.md",
@@ -358,6 +359,7 @@
   "knowledge/system/specifications/substrate-fibration.md",
   "knowledge/system/specifications/substrate-shim.md",
   "knowledge/system/specifications/subsystem-access-grant.md",
+  "knowledge/system/specifications/subsystem-account-wire.md",
   "knowledge/system/specifications/subsystem-acquire.md",
   "knowledge/system/specifications/subsystem-adversarial-exchange.md",
   "knowledge/system/specifications/subsystem-agent-integration.md",
@@ -423,12 +425,14 @@
   "knowledge/system/specifications/subsystem-keys.md",
   "knowledge/system/specifications/subsystem-knowledge.md",
   "knowledge/system/specifications/subsystem-learning.md",
+  "knowledge/system/specifications/subsystem-lecture-reedit.md",
   "knowledge/system/specifications/subsystem-legal-underlay.md",
   "knowledge/system/specifications/subsystem-lexicon.md",
   "knowledge/system/specifications/subsystem-library.md",
   "knowledge/system/specifications/subsystem-local-llm.md",
   "knowledge/system/specifications/subsystem-managed-edge-function.md",
   "knowledge/system/specifications/subsystem-manner-model.md",
+  "knowledge/system/specifications/subsystem-media-approval.md",
   "knowledge/system/specifications/subsystem-media-clips.md",
   "knowledge/system/specifications/subsystem-memory-consultation.md",
   "knowledge/system/specifications/subsystem-mesh-fractal-federation.md",
@@ -503,6 +507,8 @@
   "knowledge/system/specifications/subsystem-ufs-workload-portability.md",
   "knowledge/system/specifications/subsystem-utterance-personalisation.md",
   "knowledge/system/specifications/subsystem-video-corrections.md",
+  "knowledge/system/specifications/subsystem-vpn-cli.md",
+  "knowledge/system/specifications/subsystem-vps-power.md",
   "knowledge/system/specifications/subsystem-web-ingest.md",
   "knowledge/system/specifications/subsystem-whatsapp.md",
   "knowledge/system/specifications/subsystem-wifi-credential.md",
@@ -648,6 +654,6 @@
   "scripts/typography.py",
   "scripts/utils/git_publish.py"
  ],
- "rev": "e0d1bb4eec81bf0f71576ef5ad2a909fe7fa31a5",
- "src_oid": "db18511197ff5b34"
+ "rev": "9cd4eddd692931a000b6e7c0ce3cc5bec324a73c",
+ "src_oid": "4fb08092536cf825"
 }
