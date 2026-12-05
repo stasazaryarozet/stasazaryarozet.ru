@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T23:07:52+00:00",
+ "at": "2026-12-05T01:44:48+00:00",
  "domain": [
   ".state/engage/azaryarozet/slots.json",
   "config/code_dirs.txt",
@@ -43,7 +43,6 @@
   "knowledge/system/site-assets/fonts/cormorant-garamond-vietnamese-400-normal.woff2",
   "knowledge/system/site-assets/fonts/cormorant-garamond-vietnamese-500-normal.woff2",
   "knowledge/system/site-assets/fonts/cormorant-garamond-vietnamese-600-normal.woff2",
-  "knowledge/system/site-assets/fonts/fonts.css",
   "knowledge/system/site-assets/fonts/fonts.yaml",
   "knowledge/system/site-assets/fonts/inter-cyrillic-400-italic.woff2",
   "knowledge/system/site-assets/fonts/inter-cyrillic-400-normal.woff2",
@@ -110,6 +109,9 @@
   "knowledge/system/site-assets/fonts/noto-sans-math-rel-400-normal.woff2",
   "knowledge/system/site-assets/fonts/noto-sans-symbols-chrome-var-normal.woff2",
   "knowledge/system/site-assets/fonts/noto-sans-symbols2-chrome-400-normal.woff2",
+  "knowledge/system/site-assets/fonts/tenor-sans-cyrillic-400-normal.woff2",
+  "knowledge/system/site-assets/fonts/tenor-sans-latin-400-normal.woff2",
+  "knowledge/system/site-assets/fonts/tenor-sans-latin-ext-400-normal.woff2",
   "knowledge/system/site/documents",
   "knowledge/system/specifications/Instruction_1.md",
   "knowledge/system/specifications/account-assignment.md",
@@ -325,7 +327,6 @@
   "knowledge/system/specifications/reader.md",
   "knowledge/system/specifications/realizer-derivation.md",
   "knowledge/system/specifications/recognition.md",
-  "knowledge/system/specifications/reconcile-base.md",
   "knowledge/system/specifications/record-grammar.md",
   "knowledge/system/specifications/region-dual-posture.md",
   "knowledge/system/specifications/relevant-surface.md",
@@ -431,6 +432,7 @@
   "knowledge/system/specifications/subsystem-local-llm.md",
   "knowledge/system/specifications/subsystem-managed-edge-function.md",
   "knowledge/system/specifications/subsystem-manner-model.md",
+  "knowledge/system/specifications/subsystem-media-approval.md",
   "knowledge/system/specifications/subsystem-media-clips.md",
   "knowledge/system/specifications/subsystem-memory-consultation.md",
   "knowledge/system/specifications/subsystem-mesh-fractal-federation.md",
@@ -560,7 +562,6 @@
   "knowledge/system/specifications/windowed-retention.md",
   "knowledge/system/specifications/witness-coordinate-invariance.md",
   "knowledge/system/specifications/witness-provenance.md",
-  "knowledge/system/specifications/worktree-verify.md",
   "knowledge/system/specifications/world-redundancy.md",
   "knowledge/system/typography/ru.yaml",
   "knowledge/system/vendor/axe-core-4.10.0/SOURCE.yaml",
@@ -653,6 +654,6 @@
   "scripts/typography.py",
   "scripts/utils/git_publish.py"
  ],
- "rev": "5c204a84735ba35216f8eb0d1f77dd0318f7fab4",
- "src_oid": "c5620b2861cb0822"
+ "rev": "b729547c5ffc28220d7b5db33498cc4b8c4a001d",
+ "src_oid": "1feb2d11c6a7a92e"
 }
