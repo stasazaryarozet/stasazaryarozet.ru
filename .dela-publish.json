@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T20:40:40+00:00",
+ "at": "2026-12-10T21:17:33+00:00",
  "domain": [
   ".state/engage/azaryarozet/slots.json",
   "config/code_dirs.txt",
@@ -325,7 +325,6 @@
   "knowledge/system/specifications/reader.md",
   "knowledge/system/specifications/realizer-derivation.md",
   "knowledge/system/specifications/recognition.md",
-  "knowledge/system/specifications/reconcile-base.md",
   "knowledge/system/specifications/record-grammar.md",
   "knowledge/system/specifications/region-dual-posture.md",
   "knowledge/system/specifications/relevant-surface.md",
@@ -653,6 +652,6 @@
   "scripts/typography.py",
   "scripts/utils/git_publish.py"
  ],
- "rev": "7a6336b97fa2338bf36f649a93fa8491739b83d2",
- "src_oid": "b9b2670c99c56b73"
+ "rev": "f4ea3fb4686c4585c22f65bb3e4bde4a7f3b8d5e",
+ "src_oid": "594ff1d8333e48e0"
 }
