@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T11:53:51+00:00",
+ "at": "2026-12-10T14:40:53+00:00",
  "domain": [
   ".state/engage/azaryarozet/slots.json",
   "config/code_dirs.txt",
@@ -653,6 +653,6 @@
   "scripts/typography.py",
   "scripts/utils/git_publish.py"
  ],
- "rev": "bbabf317bf689a32566b4af5bc35c717ccad990c",
+ "rev": "0323321dc9cdebd88d6edd370b0d19ad7b4a32c5",
  "src_oid": "a885ff2712ea63f2"
 }
