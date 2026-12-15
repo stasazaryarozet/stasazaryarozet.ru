@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+
+<html data-feed-view="dela.feed_portal.v1" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex,nofollow,noarchive" name="robots"/>
+<meta content="light dark" name="color-scheme"/>
+<title>Лента</title>
+<link href="https://stasazaryarozet.ru/feed/" rel="canonical"/>
+<link href="/_tokens.generated.css" rel="stylesheet"/>
+<script>
+    (function () {
+      var KEY = "theme.v1";
+      var ATTR = "data-theme";
+      var DAY = "day";
+      var NIGHT = "night";
+      function sunMode() {
+        var h = new Date().getHours();
+        return (h >= 7 && h < 20) ? DAY : NIGHT;
+      }
+      function applyTheme(state) {
+        var mode = (state === DAY || state === NIGHT) ? state : sunMode();
+        document.documentElement.setAttribute(ATTR, mode);
+      }
+      window.__applyTheme = applyTheme;
+      try {
+        applyTheme(localStorage.getItem(KEY) || "auto");
+      } catch (_e) {
+        applyTheme("auto");
+      }
+    })();
+  </script>
+<style>
+    :root {
+      --feed-bg: var(--surface, #faf9f6);
+      --feed-card: var(--surface-elevated, #ffffff);
+      --feed-ink: var(--ink, #1b1b19);
+      --feed-muted: #4a4945;
+      --feed-line: var(--rule, rgba(27, 27, 25, 0.14));
+      --feed-accent: var(--accent, #1d4ed8);
+      --feed-accent-soft: rgba(29, 78, 216, 0.10);
+      --feed-formal-bg: rgba(15, 118, 110, 0.10);
+      --feed-formal-ink: #0f5e58;
+      --feed-subst-bg: rgba(29, 78, 216, 0.10);
+      --feed-subst-ink: #1e40af;
+      --feed-radius: 12px;
+      --feed-max: 920px;
+    }
+    html[data-theme="night"] {
+      --feed-bg: var(--surface, #111214);
+      --feed-card: var(--surface-elevated, #181a1f);
+      --feed-ink: var(--ink, #ecebe7);
+      --feed-muted: #b8bac2;
+      --feed-line: var(--rule, rgba(236, 235, 231, 0.14));
+      --feed-accent: var(--accent, #60a5fa);
+      --feed-accent-soft: rgba(96, 165, 250, 0.16);
+      --feed-formal-bg: rgba(45, 212, 191, 0.14);
+      --feed-formal-ink: #5eead4;
+      --feed-subst-bg: rgba(96, 165, 250, 0.16);
+      --feed-subst-ink: #93c5fd;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--feed-bg);
+      color: var(--feed-ink);
+      font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+    .wrap {
+      max-width: var(--feed-max);
+      margin: 0 auto;
+      padding: clamp(14px, 3vw, 28px) clamp(12px, 3vw, 24px) 56px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--feed-line);
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .meta-count {
+      font-size: 0.85rem;
+      color: var(--feed-muted);
+      white-space: nowrap;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn, .theme-toggle {
+      appearance: none;
+      border: 1px solid var(--feed-line);
+      background: var(--feed-card);
+      color: var(--feed-ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 0.84rem;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover, .theme-toggle:hover {
+      border-color: var(--feed-accent);
+    }
+    .btn.primary {
+      background: var(--feed-accent);
+      border-color: var(--feed-accent);
+      color: #ffffff;
+    }
+    .controls {
+      display: grid;
+      gap: 12px;
+      margin: 16px 0 18px;
+      padding: 14px;
+      background: var(--feed-card);
+      border: 1px solid var(--feed-line);
+      border-radius: var(--feed-radius);
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .search-input, .select-input {
+      flex: 1 1 160px;
+      min-width: 0;
+      max-width: 100%;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 12px;
+      border: 1px solid var(--feed-line);
+      border-radius: 8px;
+      background: var(--feed-bg);
+      color: var(--feed-ink);
+      font: inherit;
+      font-size: 0.92rem;
+    }
+    @media (max-width: 480px) {
+      .search-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-input, .select-input {
+        flex: 1 1 auto;
+      }
+    }
+    .paren-sm { white-space: nowrap; }
+    @media (min-width: 700px) {
+      .paren-md { white-space: nowrap; }
+    }
+    .facet-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .facet-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--feed-muted);
+      font-weight: 600;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      line-height: 1.3;
+    }
+    .pill.formal {
+      background: var(--feed-formal-bg);
+      color: var(--feed-formal-ink);
+    }
+    .pill.substantive {
+      background: var(--feed-subst-bg);
+      color: var(--feed-subst-ink);
+    }
+    .pill.active {
+      border-color: currentColor;
+      font-weight: 700;
+    }
+    .auth-card {
+      margin: 24px 0;
+      padding: 20px;
+      background: var(--feed-card);
+      border: 1px solid var(--feed-line);
+      border-radius: var(--feed-radius);
+      display: grid;
+      gap: 12px;
+    }
+    .auth-card h2 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+    .auth-card p {
+      margin: 0;
+      color: var(--feed-muted);
+      font-size: 0.9rem;
+    }
+    .auth-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .status-banner {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--feed-line);
+      background: var(--feed-card);
+      color: var(--feed-muted);
+      font-size: 0.88rem;
+      margin: 12px 0;
+    }
+    .feed-list {
+      display: grid;
+      gap: 14px;
+    }
+    .card {
+      background: var(--feed-card);
+      border: 1px solid var(--feed-line);
+      border-radius: var(--feed-radius);
+      padding: clamp(16px, 2.5vw, 22px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .card-meta {
+      font-size: 0.85rem;
+      color: var(--feed-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      overflow-wrap: anywhere;
+    }
+    .card-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: clamp(1.08rem, 2.2vw, 1.24rem);
+      font-weight: 650;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .card-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .card-title a:hover {
+      color: var(--feed-accent);
+      text-decoration: underline;
+    }
+    .card-body {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.58;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .facts-list {
+      margin: 4px 0 0;
+      padding-left: 20px;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--feed-ink);
+      display: grid;
+      gap: 4px;
+    }
+    .detail-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--feed-line);
+    }
+    .detail-btn {
+      appearance: none;
+      border: 1px solid var(--feed-line);
+      background: transparent;
+      color: var(--feed-muted);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .detail-btn.active {
+      background: var(--feed-accent-soft);
+      border-color: var(--feed-accent);
+      color: var(--feed-accent);
+      font-weight: 650;
+    }
+    .detail-btn[disabled] {
+      opacity: 0.55;
+      cursor: wait;
+    }
+    .prov-badge {
+      margin-left: auto;
+      font-size: 0.74rem;
+      color: var(--feed-muted);
+      overflow-wrap: anywhere;
+    }
+    .hidden { display: none !important; }
+    @media (max-width: 480px) {
+      .prov-badge { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<main class="wrap">
+<header class="topbar">
+<div class="brand">
+<h1 data-case="upper">Лента</h1>
+<span class="meta-count" id="feed-count"></span>
+</div>
+<div class="top-actions">
+<button class="btn" id="refresh-btn" type="button">Обновить</button>
+<button class="btn hidden" id="logout-btn" type="button">Выйти</button>
+<button aria-label="Тема: авто (по солнцу) — переключить" class="theme-toggle" id="theme-toggle" title="Тема: авто (по солнцу) — переключить" type="button">◐</button>
+</div>
+</header>
+<section aria-label="Вход в приватную ленту" class="auth-card hidden" id="auth-panel">
+<h2 data-case="plain">Приватная лента</h2>
+<p>Публичная страница не содержит личных подписок. Введите пароль один раз на устройстве — сессия сохранится в защищённой HttpOnly-cookie.</p>
+<form class="auth-form" id="auth-form">
+<input autocomplete="current-password" class="search-input" id="passphrase-input" placeholder="Пароль доступа" required="" type="password"/>
+<button class="btn primary" type="submit">Открыть ленту</button>
+</form>
+<div class="meta-count hidden" id="auth-error"></div>
+</section>
+<section aria-label="Фильтры ленты" class="controls hidden" id="controls-panel">
+<div class="search-row">
+<input class="search-input" id="search-input" placeholder="Поиск по заголовку, тексту, тегам…" type="search"/>
+<select aria-label="Фильтр по источнику" class="select-input" id="source-select">
+<option value="">Все источники</option>
+</select>
+<button class="btn" id="clear-filters-btn" type="button">Сбросить</button>
+</div>
+<div class="facet-group">
+<span class="facet-label">Формальные теги</span>
+<div class="pill-row" id="formal-facets"></div>
+</div>
+<div class="facet-group">
+<span class="facet-label">Содержательные теги</span>
+<div class="pill-row" id="substantive-facets"></div>
+</div>
+</section>
+<div class="status-banner hidden" id="status-banner" role="status"></div>
+<section aria-live="polite" class="feed-list" id="feed-list"></section>
+</main>
+<script id="feed-bootstrap" type="application/json">{"config": {"schema": "dela.feed_portal.v1", "api_base": "https://feed-api.stasazaryarozet.ru", "default_level": "standard", "detail_levels": [{"id": "headline", "order": 0, "label_ru": "Тезис", "is_default": false}, {"id": "brief", "order": 1, "label_ru": "Кратко", "is_default": false}, {"id": "standard", "order": 2, "label_ru": "Стандарт", "is_default": true}, {"id": "detailed", "order": 3, "label_ru": "Подробно", "is_default": false}, {"id": "raw", "order": 4, "label_ru": "Исходник", "is_default": false}], "tag_labels": {"formal": {"medium/text": "Текст", "medium/video": "Видео", "medium/audio": "Аудио", "medium/image": "Изображение", "medium/data": "Данные", "medium/mixed": "Смешанное", "format/article": "Статья", "format/thread": "Тред", "format/post": "Пост", "format/video-essay": "Видеоэссе", "format/podcast": "Подкаст", "format/interview": "Интервью", "format/lecture": "Лекция", "format/paper": "Научная работа", "format/filing": "Официальный документ", "format/catalog": "Каталог", "format/dataset": "Набор данных", "format/alert": "Сигнал / алерт", "format/link-aggregator": "Агрегатор ссылок", "format/digest": "Дайджест", "cadence/realtime": "Реалтайм", "cadence/stream": "Поток", "cadence/periodic": "Периодика", "cadence/snapshot": "Снимок", "cadence/catalog": "Справочник", "access/open": "Открытый", "access/paywall-api": "Платный API", "access/oauth-private": "Приватный OAuth", "access/keyed-api": "API с ключом", "language/en": "EN", "language/ru": "RU", "language/de": "DE", "language/multi": "Многоязычный", "language/other": "Другой"}, "substantive": {"domain/ai": "ИИ", "domain/cs": "Computer Science", "domain/math": "Математика", "domain/economics": "Экономика", "domain/finance": "Финансы", "domain/geopolitics": "Геополитика", "domain/science": "Наука", "domain/law": "Право и регуляторика", "domain/osint": "OSINT и расследования", "domain/security": "Безопасность", "domain/medicine": "Медицина и биотех", "domain/energy": "Энергетика и климат", "domain/history": "История", "domain/culture": "Культура и идеи", "domain/philosophy": "Философия", "domain/technology": "Технологии", "domain/policy": "Госполитика", "domain/society": "Общество", "domain/space": "Космос и авиация", "domain/engineering": "Инженерия"}}}, "preview_page": null}</script>
+<script>
+    (function () {
+      var THEME_CFG = {"storage_key": "theme.v1", "mode_attr": "data-theme", "mode_values": ["day", "night"], "day_val": "day", "night_val": "night", "toggle_states": ["auto", "day", "night"], "glyphs": {"auto": "◐", "day": "☀", "night": "☾"}, "labels": {"auto": "Тема: авто (по солнцу)", "day": "Тема: дневная", "night": "Тема: ночная"}};
+      var themeBtn = document.getElementById("theme-toggle");
+      function curThemeState() {
+        try { return localStorage.getItem(THEME_CFG.storage_key) || "auto"; } catch (_e) { return "auto"; }
+      }
+      function paintTheme(st) {
+        if (!themeBtn) return;
+        themeBtn.textContent = (THEME_CFG.glyphs && THEME_CFG.glyphs[st]) || "◐";
+        var lbl = ((THEME_CFG.labels && THEME_CFG.labels[st]) || "Тема") + " — переключить";
+        themeBtn.setAttribute("aria-label", lbl);
+        themeBtn.setAttribute("title", lbl);
+      }
+      paintTheme(curThemeState());
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var states = THEME_CFG.toggle_states || ["auto", "day", "night"];
+          var idx = states.indexOf(curThemeState());
+          var next = states[(idx + 1) % states.length];
+          try { localStorage.setItem(THEME_CFG.storage_key, next); } catch (_e) {}
+          if (window.__applyTheme) window.__applyTheme(next);
+          paintTheme(next);
+        });
+      }
+
+      var boot = JSON.parse(document.getElementById("feed-bootstrap").textContent || "{}");
+      var CFG = boot.config || {};
+      var PREVIEW = boot.preview_page || null;
+      var API = (CFG.api_base || "").replace(/\/+$/, "");
+      var TAG_LABELS = CFG.tag_labels || { formal: {}, substantive: {} };
+      var LEVELS = Array.isArray(CFG.detail_levels) ? CFG.detail_levels : [];
+      var DEFAULT_LEVEL = CFG.default_level || "standard";
+
+      var state = {
+        page: null,
+        formal: new Set(),
+        substantive: new Set(),
+        source: "",
+        q: "",
+        activeLevelByItem: {},
+        lazyCacheByItem: {}
+      };
+
+      var authPanel = document.getElementById("auth-panel");
+      var authForm = document.getElementById("auth-form");
+      var passInput = document.getElementById("passphrase-input");
+      var authErr = document.getElementById("auth-error");
+      var controlsPanel = document.getElementById("controls-panel");
+      var statusBanner = document.getElementById("status-banner");
+      var feedList = document.getElementById("feed-list");
+      var feedCount = document.getElementById("feed-count");
+      var formalBox = document.getElementById("formal-facets");
+      var substBox = document.getElementById("substantive-facets");
+      var srcSelect = document.getElementById("source-select");
+      var searchInput = document.getElementById("search-input");
+      var logoutBtn = document.getElementById("logout-btn");
+
+      function showStatus(msg) {
+        if (!msg) {
+          statusBanner.classList.add("hidden");
+          statusBanner.textContent = "";
+          return;
+        }
+        statusBanner.textContent = msg;
+        statusBanner.classList.remove("hidden");
+      }
+
+      function tagLabel(axis, tag) {
+        var tbl = TAG_LABELS[axis] || {};
+        if (tbl[tag]) return tbl[tag];
+        var parts = String(tag || "").split("/");
+        return parts.length > 1 ? parts.slice(1).join("/") : tag;
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return "";
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return String(iso).slice(0, 16);
+        return d.toLocaleString("ru-RU", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+      }
+
+      var hasOwn = ({}).hasOwnProperty;
+      function entriesOf(m) {
+        var out = [];
+        if (!m) return out;
+        for (var k in m) { if (hasOwn.call(m, k)) out.push([k, m[k]]); }
+        return out;
+      }
+
+      function renderFacets(facets) {
+        formalBox.innerHTML = "";
+        substBox.innerHTML = "";
+        var fEntries = entriesOf(facets && facets.formal).slice(0, 18);
+        fEntries.forEach(function (kv) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "pill formal" + (state.formal.has(kv[0]) ? " active" : "");
+          b.textContent = tagLabel("formal", kv[0]) + " · " + kv[1];
+          b.addEventListener("click", function () {
+            if (state.formal.has(kv[0])) state.formal.delete(kv[0]); else state.formal.add(kv[0]);
+            loadFeed();
+          });
+          formalBox.appendChild(b);
+        });
+        var sEntries = entriesOf(facets && facets.substantive).slice(0, 24);
+        sEntries.forEach(function (kv) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "pill substantive" + (state.substantive.has(kv[0]) ? " active" : "");
+          b.textContent = tagLabel("substantive", kv[0]) + " · " + kv[1];
+          b.addEventListener("click", function () {
+            if (state.substantive.has(kv[0])) state.substantive.delete(kv[0]); else state.substantive.add(kv[0]);
+            loadFeed();
+          });
+          substBox.appendChild(b);
+        });
+        var curSrc = state.source;
+        srcSelect.innerHTML = '<option value="">Все источники</option>';
+        entriesOf(facets && facets.sources).forEach(function (kv) {
+          var opt = document.createElement("option");
+          opt.value = kv[0];
+          opt.textContent = kv[0] + " (" + kv[1] + ")";
+          if (kv[0] === curSrc) opt.selected = true;
+          srcSelect.appendChild(opt);
+        });
+      }
+
+      async function requestDetail(itemKey, levelId, cardEl) {
+        var cached = (state.lazyCacheByItem[itemKey] || {})[levelId];
+        if (cached) {
+          state.activeLevelByItem[itemKey] = levelId;
+          paintCardContent(itemKey, cached, cardEl);
+          return;
+        }
+        var buttons = cardEl.querySelectorAll(".detail-btn");
+        buttons.forEach(function (b) { b.disabled = true; });
+        var prov = cardEl.querySelector(".prov-badge");
+        if (prov) prov.textContent = "Ленивый расчёт (" + levelId + ")…";
+        try {
+          if (PREVIEW) {
+            var it = (state.page.items || []).find(function (x) { return x.item_key === itemKey; });
+            var dp = (it && it.default_projection) || {};
+            var sim = {
+              detail_level: levelId,
+              headline_ru: dp.headline_ru || (it && it.title) || "",
+              text: dp.text || "",
+              key_facts: dp.key_facts || [],
+              model: "preview-lazy:" + levelId,
+              cache_hit: false
+            };
+            state.lazyCacheByItem[itemKey] = state.lazyCacheByItem[itemKey] || {};
+            state.lazyCacheByItem[itemKey][levelId] = sim;
+            state.activeLevelByItem[itemKey] = levelId;
+            paintCardContent(itemKey, sim, cardEl);
+            return;
+          }
+          var resp = await fetch(API + "/api/feed/detail", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json", "X-Dela-CSRF": "1" },
+            body: JSON.stringify({ item_key: itemKey, detail_level: levelId })
+          });
+          if (resp.status === 401) {
+            showAuth();
+            return;
+          }
+          var data = await resp.json();
+          if (!resp.ok) throw new Error(data.why || data.error || ("HTTP " + resp.status));
+          state.lazyCacheByItem[itemKey] = state.lazyCacheByItem[itemKey] || {};
+          state.lazyCacheByItem[itemKey][levelId] = data;
+          state.activeLevelByItem[itemKey] = levelId;
+          paintCardContent(itemKey, data, cardEl);
+        } catch (err) {
+          if (prov) prov.textContent = "Ошибка расчёта: " + err.message;
+        } finally {
+          buttons.forEach(function (b) { b.disabled = false; });
+        }
+      }
+
+      function bindRuShortWords(text) {
+        var s = String(text || "");
+        s = s.replace(/ +([—–]) +/g, "\u00A0$1 ");
+        var re = /(^|[\s\u00A0(«„"'])([А-Яа-яЁё]{1,2}|или|для|при|без|под|над|про|что|как|его|её|это|эти|все|так|уже|ещё) +/g;
+        s = s.replace(re, "$1$2\u00A0");
+        s = s.replace(re, "$1$2\u00A0");
+        return s;
+      }
+
+      function setTypoNodes(el, rawText) {
+        var text = bindRuShortWords(rawText);
+        el.textContent = "";
+        var re = /\([^()]{1,64}\)/g;
+        var last = 0, m;
+        while ((m = re.exec(text)) !== null) {
+          if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
+          var sp = document.createElement("span");
+          sp.className = m[0].length <= 28 ? "paren-sm" : "paren-md";
+          sp.textContent = m[0];
+          el.appendChild(sp);
+          last = m.index + m[0].length;
+        }
+        if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
+      }
+
+      function paintCardContent(itemKey, proj, cardEl) {
+        var bodyEl = cardEl.querySelector(".card-body");
+        if (bodyEl) setTypoNodes(bodyEl, proj.text || "");
+        var factsEl = cardEl.querySelector(".facts-list");
+        if (factsEl) {
+          factsEl.innerHTML = "";
+          var fs = Array.isArray(proj.key_facts) ? proj.key_facts : [];
+          factsEl.classList.toggle("hidden", fs.length === 0);
+          fs.forEach(function (f) {
+            var li = document.createElement("li");
+            setTypoNodes(li, f);
+            factsEl.appendChild(li);
+          });
+        }
+        var activeLv = state.activeLevelByItem[itemKey] || DEFAULT_LEVEL;
+        cardEl.querySelectorAll(".detail-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-level") === activeLv);
+        });
+        var prov = cardEl.querySelector(".prov-badge");
+        if (prov) {
+          var mode = activeLv === DEFAULT_LEVEL ? "default" : (proj.cache_hit ? "lazy · cache" : "lazy · live");
+          prov.textContent = (proj.model ? proj.model + " · " : "") + mode;
+        }
+      }
+
+      function renderItems(page) {
+        feedList.innerHTML = "";
+        var items = Array.isArray(page.items) ? page.items : [];
+        feedCount.textContent = items.length + " из " + (page.total || items.length);
+        if (!items.length) {
+          showStatus("По выбранным фильтрам записей нет.");
+          return;
+        }
+        showStatus("");
+        items.forEach(function (it) {
+          var card = document.createElement("article");
+          card.className = "card";
+          var dp = it.default_projection || {};
+          var activeLv = state.activeLevelByItem[it.item_key] || DEFAULT_LEVEL;
+          var curProj = ((state.lazyCacheByItem[it.item_key] || {})[activeLv]) || dp;
+
+          var head = document.createElement("div");
+          head.className = "card-head";
+          var meta = document.createElement("div");
+          meta.className = "card-meta";
+          var bits = [it.source_id, it.author, fmtDate(it.published_at || it.fetched_at)].filter(Boolean);
+          bits.forEach(function (bit) {
+            var sp = document.createElement("span");
+            sp.textContent = bit;
+            meta.appendChild(sp);
+          });
+          head.appendChild(meta);
+          card.appendChild(head);
+
+          var prose = document.createElement("div");
+          prose.className = "card-prose";
+
+          var h2 = document.createElement("h2");
+          h2.className = "card-title";
+          var headingText = bindRuShortWords(curProj.headline_ru || it.title || it.item_key);
+          if (it.url) {
+            var a = document.createElement("a");
+            a.href = it.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = headingText;
+            h2.appendChild(a);
+          } else {
+            h2.textContent = headingText;
+          }
+          prose.appendChild(h2);
+
+          var p = document.createElement("p");
+          p.className = "card-body";
+          prose.appendChild(p);
+
+          var ul = document.createElement("ul");
+          ul.className = "facts-list hidden";
+          prose.appendChild(ul);
+          card.appendChild(prose);
+
+          var tagsRow = document.createElement("div");
+          tagsRow.className = "pill-row";
+          var tObj = it.tags || {};
+          (tObj.formal || []).forEach(function (tg) {
+            var sp = document.createElement("button");
+            sp.type = "button";
+            sp.className = "pill formal";
+            sp.textContent = tagLabel("formal", tg);
+            sp.addEventListener("click", function () { state.formal.add(tg); loadFeed(); });
+            tagsRow.appendChild(sp);
+          });
+          (tObj.substantive || []).forEach(function (tg) {
+            var sp = document.createElement("button");
+            sp.type = "button";
+            sp.className = "pill substantive";
+            sp.textContent = tagLabel("substantive", tg);
+            sp.addEventListener("click", function () { state.substantive.add(tg); loadFeed(); });
+            tagsRow.appendChild(sp);
+          });
+          card.appendChild(tagsRow);
+
+          var dbar = document.createElement("div");
+          dbar.className = "detail-bar";
+          var levels = (page.detail_levels && page.detail_levels.length) ? page.detail_levels : LEVELS;
+          levels.forEach(function (lv) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "detail-btn";
+            btn.setAttribute("data-level", lv.id);
+            btn.textContent = lv.label_ru || lv.id;
+            btn.addEventListener("click", function () {
+              if (lv.is_default) {
+                state.activeLevelByItem[it.item_key] = lv.id;
+                paintCardContent(it.item_key, dp, card);
+              } else {
+                requestDetail(it.item_key, lv.id, card);
+              }
+            });
+            dbar.appendChild(btn);
+          });
+          var prov = document.createElement("span");
+          prov.className = "prov-badge";
+          dbar.appendChild(prov);
+          card.appendChild(dbar);
+
+          paintCardContent(it.item_key, curProj, card);
+          feedList.appendChild(card);
+        });
+      }
+
+      function filterPreview(page) {
+        var items = (page.items || []).filter(function (it) {
+          if (state.source && it.source_id !== state.source) return false;
+          var t = it.tags || {};
+          var ok = true;
+          state.formal.forEach(function (f) { if ((t.formal || []).indexOf(f) === -1) ok = false; });
+          state.substantive.forEach(function (s) { if ((t.substantive || []).indexOf(s) === -1) ok = false; });
+          if (state.q) {
+            var hay = ((it.title || "") + " " + ((it.default_projection || {}).text || "")).toLowerCase();
+            if (hay.indexOf(state.q.toLowerCase()) === -1) ok = false;
+          }
+          return ok;
+        });
+        return { ...page, items: items, total: items.length };
+      }
+
+      function showAuth() {
+        authPanel.classList.remove("hidden");
+        controlsPanel.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        feedList.innerHTML = "";
+        feedCount.textContent = "";
+      }
+
+      async function loadFeed() {
+        if (PREVIEW) {
+          authPanel.classList.add("hidden");
+          controlsPanel.classList.remove("hidden");
+          state.page = filterPreview(PREVIEW);
+          renderFacets(PREVIEW.facets || {});
+          renderItems(state.page);
+          return;
+        }
+        showStatus("Загрузка ленты…");
+        var params = new URLSearchParams();
+        state.formal.forEach(function (f) { params.append("formal", f); });
+        state.substantive.forEach(function (s) { params.append("substantive", s); });
+        if (state.source) params.set("source", state.source);
+        if (state.q) params.set("q", state.q);
+        try {
+          var resp = await fetch(API + "/api/feed?" + params.toString(), { credentials: "include" });
+          if (resp.status === 401) {
+            showStatus("");
+            showAuth();
+            return;
+          }
+          var data = await resp.json();
+          if (!resp.ok) throw new Error(data.why || data.error || ("HTTP " + resp.status));
+          authPanel.classList.add("hidden");
+          controlsPanel.classList.remove("hidden");
+          logoutBtn.classList.remove("hidden");
+          state.page = data;
+          renderFacets(data.facets || {});
+          renderItems(data);
+        } catch (err) {
+          showStatus("Лента недоступна: " + err.message + " (API: " + API + ")");
+        }
+      }
+
+      authForm.addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        authErr.classList.add("hidden");
+        try {
+          var resp = await fetch(API + "/api/auth/login", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json", "X-Dela-CSRF": "1" },
+            body: JSON.stringify({ passphrase: passInput.value })
+          });
+          var data = await resp.json();
+          if (!resp.ok) throw new Error(data.error || ("HTTP " + resp.status));
+          passInput.value = "";
+          loadFeed();
+        } catch (err) {
+          authErr.textContent = "Ошибка входа: " + err.message;
+          authErr.classList.remove("hidden");
+        }
+      });
+
+      logoutBtn.addEventListener("click", async function () {
+        try { await fetch(API + "/api/auth/logout", { method: "POST", credentials: "include" }); } catch (_e) {}
+        showAuth();
+      });
+      document.getElementById("refresh-btn").addEventListener("click", loadFeed);
+      document.getElementById("clear-filters-btn").addEventListener("click", function () {
+        state.formal.clear();
+        state.substantive.clear();
+        state.source = "";
+        state.q = "";
+        searchInput.value = "";
+        srcSelect.value = "";
+        loadFeed();
+      });
+      srcSelect.addEventListener("change", function () { state.source = srcSelect.value; loadFeed(); });
+      var qTimer = null;
+      searchInput.addEventListener("input", function () {
+        clearTimeout(qTimer);
+        qTimer = setTimeout(function () { state.q = searchInput.value.trim(); loadFeed(); }, 220);
+      });
+
+      loadFeed();
+    })();
+  </script>
+</body>
+</html>

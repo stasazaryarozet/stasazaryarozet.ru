@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T03:53:43+00:00",
+ "at": "2026-12-15T08:15:41+00:00",
  "domain": [
   ".state/engage/azaryarozet/slots.json",
   "config/code_dirs.txt",
@@ -211,6 +211,7 @@
   "knowledge/system/specifications/form/data-metrics.md",
   "knowledge/system/specifications/form/device-frame.md",
   "knowledge/system/specifications/form/editorial-paper.md",
+  "knowledge/system/specifications/form/ess-site.md",
   "knowledge/system/specifications/form/maria-site.md",
   "knowledge/system/specifications/form/olga-manner.md",
   "knowledge/system/specifications/form/olga-site.md",
@@ -425,6 +426,7 @@
   "knowledge/system/specifications/subsystem-corpus.md",
   "knowledge/system/specifications/subsystem-counterparty-engagement.md",
   "knowledge/system/specifications/subsystem-counterparty-settlement.md",
+  "knowledge/system/specifications/subsystem-creative-revival.md",
   "knowledge/system/specifications/subsystem-critical-infra-health.md",
   "knowledge/system/specifications/subsystem-cross-surface-complementarity.md",
   "knowledge/system/specifications/subsystem-cybernetic-economy.md",
@@ -469,6 +471,7 @@
   "knowledge/system/specifications/subsystem-marginal-return.md",
   "knowledge/system/specifications/subsystem-media-approval.md",
   "knowledge/system/specifications/subsystem-media-clips.md",
+  "knowledge/system/specifications/subsystem-media-dag.md",
   "knowledge/system/specifications/subsystem-memory-consultation.md",
   "knowledge/system/specifications/subsystem-mesh-fractal-federation.md",
   "knowledge/system/specifications/subsystem-mesh-link.md",
@@ -520,9 +523,11 @@
   "knowledge/system/specifications/subsystem-reboot-survivability.md",
   "knowledge/system/specifications/subsystem-reconciled-property.md",
   "knowledge/system/specifications/subsystem-registrar.md",
+  "knowledge/system/specifications/subsystem-relevant-editor-reactor.md",
   "knowledge/system/specifications/subsystem-request-composition.md",
   "knowledge/system/specifications/subsystem-request-derivation.md",
   "knowledge/system/specifications/subsystem-rescue-medium.md",
+  "knowledge/system/specifications/subsystem-router-l2-admission.md",
   "knowledge/system/specifications/subsystem-self-cost.md",
   "knowledge/system/specifications/subsystem-self-exec.md",
   "knowledge/system/specifications/subsystem-signal.md",
@@ -611,6 +616,7 @@
   "knowledge/system/specifications/witness-provenance.md",
   "knowledge/system/specifications/worktree-verify.md",
   "knowledge/system/specifications/world-redundancy.md",
+  "knowledge/system/tag_vocabulary.yaml",
   "knowledge/system/typography/ru.yaml",
   "knowledge/system/vendor/axe-core-4.10.0/SOURCE.yaml",
   "knowledge/system/vendor/axe-core-4.10.0/axe.min.js",
@@ -702,6 +708,6 @@
   "scripts/typography.py",
   "scripts/utils/git_publish.py"
  ],
- "rev": "ae336850bbba119f3456cf6d59e16142eaf1370a",
- "src_oid": "3936482fa14d5bc4"
+ "rev": "bda30c3f6bf1ccb0ed561e497eae643c12622d72",
+ "src_oid": "7aaa2d6eba163a04"
 }
