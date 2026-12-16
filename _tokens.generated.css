@@ -202,6 +202,9 @@
     -webkit-hyphens: manual;  /* law · :root :is(.checkout-launch, .checkout-line, .checkout-rules, .checkout--closed .checkout-state) · @floor · Inv-TYPO-hyphenation-per-language */
     hyphens: manual;  /* law · :root :is(.checkout-launch, .checkout-line, .checkout-rules, .checkout--closed .checkout-state) · @floor · Inv-TYPO-hyphenation-per-language */
   }
+  :root :is(.sb-num, .sb-meta-line, .sb-kicker, .sb-det-meta, .sb-records--ordered .sb-rec::before) {
+    font-variant-numeric: lining-nums tabular-nums;  /* law · :root :is(.sb-num, .sb-meta-line, .sb-kicker, .sb-det-meta, .sb-records--ordered .sb-rec::before) · @floor · Inv-TYPO-figures-context-aware */
+  }
   :root :is([data-role='inscription'], [data-role='inscription_list'], [data-role='inscription_ordered_list'])[data-case='upper'] {
     -webkit-hyphens: manual;  /* law · :root :is([data-role='inscription'], [data-role='inscription_list'], [data-role='inscription_ordered_list'])[data-case='upper'] · @floor · Inv-TYPO-hyphenation-per-language */
     hyphens: manual;  /* law · :root :is([data-role='inscription'], [data-role='inscription_list'], [data-role='inscription_ordered_list'])[data-case='upper'] · @floor · Inv-TYPO-hyphenation-per-language */
