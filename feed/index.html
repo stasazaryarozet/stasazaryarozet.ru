@@ -6,6 +6,7 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="noindex,nofollow,noarchive" name="robots"/>
 <meta content="light dark" name="color-scheme"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1b19'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='%23faf9f6'%3E%CE%A3%3C/text%3E%3C/svg%3E" rel="icon"/>
 <title>Лента</title>
 <link href="https://stasazaryarozet.ru/feed/" rel="canonical"/>
 <link href="/_tokens.generated.css" rel="stylesheet"/>
@@ -94,7 +95,8 @@
       margin: 0;
       font-size: clamp(1.25rem, 2.8vw, 1.65rem);
       font-weight: 700;
-      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-caps, 0.08em);
     }
     .meta-count {
       font-size: 0.85rem;
@@ -270,6 +272,24 @@
       gap: 8px;
       align-items: center;
       overflow-wrap: anywhere;
+      min-width: 0;
+    }
+    .snr-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--feed-line);
+      background: var(--feed-bg);
+      color: var(--feed-ink);
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .snr-reason {
+      font-size: 0.82rem;
+      color: var(--feed-muted);
+      margin-top: 6px;
+      overflow-wrap: anywhere;
     }
     .card-prose {
       display: flex;
@@ -373,6 +393,7 @@
 <section aria-label="Фильтры ленты" class="controls hidden" id="controls-panel">
 <div class="search-row">
 <input class="search-input" id="search-input" placeholder="Поиск по заголовку, тексту, тегам…" type="search"/>
+<select aria-label="Сортировка" class="select-input" id="sort-select"></select>
 <select aria-label="Фильтр по источнику" class="select-input" id="source-select">
 <option value="">Все источники</option>
 </select>
@@ -390,7 +411,7 @@
 <div class="status-banner hidden" id="status-banner" role="status"></div>
 <section aria-live="polite" class="feed-list" id="feed-list"></section>
 </main>
-<script id="feed-bootstrap" type="application/json">{"config": {"schema": "dela.feed_portal.v1", "api_base": "https://feed-api.stasazaryarozet.ru", "default_level": "standard", "detail_levels": [{"id": "headline", "order": 0, "label_ru": "Тезис", "is_default": false}, {"id": "brief", "order": 1, "label_ru": "Кратко", "is_default": false}, {"id": "standard", "order": 2, "label_ru": "Стандарт", "is_default": true}, {"id": "detailed", "order": 3, "label_ru": "Подробно", "is_default": false}, {"id": "raw", "order": 4, "label_ru": "Исходник", "is_default": false}], "tag_labels": {"formal": {"medium/text": "Текст", "medium/video": "Видео", "medium/audio": "Аудио", "medium/image": "Изображение", "medium/data": "Данные", "medium/mixed": "Смешанное", "format/article": "Статья", "format/thread": "Тред", "format/post": "Пост", "format/video-essay": "Видеоэссе", "format/podcast": "Подкаст", "format/interview": "Интервью", "format/lecture": "Лекция", "format/paper": "Научная работа", "format/filing": "Официальный документ", "format/catalog": "Каталог", "format/dataset": "Набор данных", "format/alert": "Сигнал / алерт", "format/link-aggregator": "Агрегатор ссылок", "format/digest": "Дайджест", "cadence/realtime": "Реалтайм", "cadence/stream": "Поток", "cadence/periodic": "Периодика", "cadence/snapshot": "Снимок", "cadence/catalog": "Справочник", "access/open": "Открытый", "access/paywall-api": "Платный API", "access/oauth-private": "Приватный OAuth", "access/keyed-api": "API с ключом", "language/en": "EN", "language/ru": "RU", "language/de": "DE", "language/multi": "Многоязычный", "language/other": "Другой"}, "substantive": {"domain/ai": "ИИ", "domain/cs": "Computer Science", "domain/math": "Математика", "domain/economics": "Экономика", "domain/finance": "Финансы", "domain/geopolitics": "Геополитика", "domain/science": "Наука", "domain/law": "Право и регуляторика", "domain/osint": "OSINT и расследования", "domain/security": "Безопасность", "domain/medicine": "Медицина и биотех", "domain/energy": "Энергетика и климат", "domain/history": "История", "domain/culture": "Культура и идеи", "domain/philosophy": "Философия", "domain/technology": "Технологии", "domain/policy": "Госполитика", "domain/society": "Общество", "domain/space": "Космос и авиация", "domain/engineering": "Инженерия"}}}, "preview_page": null}</script>
+<script id="feed-bootstrap" type="application/json">{"config": {"schema": "dela.feed_portal.v1", "api_base": "https://feed-api.stasazaryarozet.ru", "default_level": "standard", "detail_levels": [{"id": "headline", "order": 0, "label_ru": "Тезис", "is_default": false}, {"id": "brief", "order": 1, "label_ru": "Кратко", "is_default": false}, {"id": "standard", "order": 2, "label_ru": "Стандарт", "is_default": true}, {"id": "detailed", "order": 3, "label_ru": "Подробно", "is_default": false}, {"id": "raw", "order": 4, "label_ru": "Исходник", "is_default": false}], "default_sort": "snr", "sort_orders": [{"id": "snr", "label_ru": "По SNR", "is_default": true, "key_fields": ["-snr", "-timestamp", "+item_key"]}, {"id": "newest", "label_ru": "Сначала новые", "is_default": false, "key_fields": ["-timestamp", "-snr", "+item_key"]}], "tag_labels": {"formal": {"medium/text": "Текст", "medium/video": "Видео", "medium/audio": "Аудио", "medium/image": "Изображение", "medium/data": "Данные", "medium/mixed": "Смешанное", "format/article": "Статья", "format/thread": "Тред", "format/post": "Пост", "format/video-essay": "Видеоэссе", "format/podcast": "Подкаст", "format/interview": "Интервью", "format/lecture": "Лекция", "format/paper": "Научная работа", "format/filing": "Официальный документ", "format/catalog": "Каталог", "format/dataset": "Набор данных", "format/alert": "Сигнал / алерт", "format/link-aggregator": "Агрегатор ссылок", "format/digest": "Дайджест", "cadence/realtime": "Реалтайм", "cadence/stream": "Поток", "cadence/periodic": "Периодика", "cadence/snapshot": "Снимок", "cadence/catalog": "Справочник", "access/open": "Открытый", "access/paywall-api": "Платный API", "access/oauth-private": "Приватный OAuth", "access/keyed-api": "API с ключом", "language/en": "EN", "language/ru": "RU", "language/de": "DE", "language/multi": "Многоязычный", "language/other": "Другой"}, "substantive": {"domain/ai": "ИИ", "domain/cs": "Computer Science", "domain/math": "Математика", "domain/economics": "Экономика", "domain/finance": "Финансы", "domain/geopolitics": "Геополитика", "domain/science": "Наука", "domain/law": "Право и регуляторика", "domain/osint": "OSINT и расследования", "domain/security": "Безопасность", "domain/medicine": "Медицина и биотех", "domain/energy": "Энергетика и климат", "domain/history": "История", "domain/culture": "Культура и идеи", "domain/philosophy": "Философия", "domain/technology": "Технологии", "domain/policy": "Госполитика", "domain/society": "Общество", "domain/space": "Космос и авиация", "domain/engineering": "Инженерия"}}}, "preview_page": null}</script>
 <script>
     (function () {
       var THEME_CFG = {"storage_key": "theme.v1", "mode_attr": "data-theme", "mode_values": ["day", "night"], "day_val": "day", "night_val": "night", "toggle_states": ["auto", "day", "night"], "glyphs": {"auto": "◐", "day": "☀", "night": "☾"}, "labels": {"auto": "Тема: авто (по солнцу)", "day": "Тема: дневная", "night": "Тема: ночная"}};
@@ -424,6 +445,10 @@
       var TAG_LABELS = CFG.tag_labels || { formal: {}, substantive: {} };
       var LEVELS = Array.isArray(CFG.detail_levels) ? CFG.detail_levels : [];
       var DEFAULT_LEVEL = CFG.default_level || "standard";
+      var SORT_ORDERS = Array.isArray(CFG.sort_orders) ? CFG.sort_orders : [];
+      var DEFAULT_SORT = CFG.default_sort || (SORT_ORDERS[0] && SORT_ORDERS[0].id) || "";
+      var urlSort = "";
+      try { urlSort = new URLSearchParams(location.search).get("sort") || ""; } catch (_e) {}
 
       var state = {
         page: null,
@@ -431,6 +456,7 @@
         substantive: new Set(),
         source: "",
         q: "",
+        sort: urlSort || DEFAULT_SORT,
         activeLevelByItem: {},
         lazyCacheByItem: {}
       };
@@ -446,8 +472,23 @@
       var formalBox = document.getElementById("formal-facets");
       var substBox = document.getElementById("substantive-facets");
       var srcSelect = document.getElementById("source-select");
+      var sortSelect = document.getElementById("sort-select");
       var searchInput = document.getElementById("search-input");
       var logoutBtn = document.getElementById("logout-btn");
+
+      function renderSortOrders(orders, activeId) {
+        if (!sortSelect) return;
+        var list = (Array.isArray(orders) && orders.length) ? orders : SORT_ORDERS;
+        sortSelect.innerHTML = "";
+        list.forEach(function (ord) {
+          var opt = document.createElement("option");
+          opt.value = ord.id;
+          opt.textContent = ord.label_ru || ord.id;
+          if (ord.id === (activeId || state.sort)) opt.selected = true;
+          sortSelect.appendChild(opt);
+        });
+      }
+      renderSortOrders(SORT_ORDERS, state.sort);
 
       function showStatus(msg) {
         if (!msg) {
@@ -489,7 +530,7 @@
           var b = document.createElement("button");
           b.type = "button";
           b.className = "pill formal" + (state.formal.has(kv[0]) ? " active" : "");
-          b.textContent = tagLabel("formal", kv[0]) + " · " + kv[1];
+          b.textContent = tagLabel("formal", kv[0]) + "\u00A0·\u00A0" + kv[1];
           b.addEventListener("click", function () {
             if (state.formal.has(kv[0])) state.formal.delete(kv[0]); else state.formal.add(kv[0]);
             loadFeed();
@@ -501,7 +542,7 @@
           var b = document.createElement("button");
           b.type = "button";
           b.className = "pill substantive" + (state.substantive.has(kv[0]) ? " active" : "");
-          b.textContent = tagLabel("substantive", kv[0]) + " · " + kv[1];
+          b.textContent = tagLabel("substantive", kv[0]) + "\u00A0·\u00A0" + kv[1];
           b.addEventListener("click", function () {
             if (state.substantive.has(kv[0])) state.substantive.delete(kv[0]); else state.substantive.add(kv[0]);
             loadFeed();
@@ -574,7 +615,7 @@
       function bindRuShortWords(text) {
         var s = String(text || "");
         s = s.replace(/ +([—–]) +/g, "\u00A0$1 ");
-        var re = /(^|[\s\u00A0(«„"'])([А-Яа-яЁё]{1,2}|или|для|при|без|под|над|про|что|как|его|её|это|эти|все|так|уже|ещё) +/g;
+        var re = /(^|[\s\u00A0(«„"'])([А-Яа-яЁё]{1,2}|или|для|при|без|под|над|про|что|как|его|её|это|эти|все|так|уже|ещё) +/gi;
         s = s.replace(re, "$1$2\u00A0");
         s = s.replace(re, "$1$2\u00A0");
         return s;
@@ -648,6 +689,17 @@
             meta.appendChild(sp);
           });
           head.appendChild(meta);
+          var snrObj = it.snr || null;
+          var snrBadge = document.createElement("span");
+          snrBadge.className = "snr-badge";
+          if (snrObj && typeof snrObj.score === "number") {
+            snrBadge.textContent = "SNR " + snrObj.score.toFixed(2);
+            var tip = (snrObj.reason ? snrObj.reason + " · " : "") + (snrObj.basis || "");
+            if (tip) snrBadge.title = tip;
+          } else {
+            snrBadge.textContent = "SNR ⊥";
+          }
+          head.appendChild(snrBadge);
           card.appendChild(head);
 
           var prose = document.createElement("div");
@@ -675,6 +727,12 @@
           var ul = document.createElement("ul");
           ul.className = "facts-list hidden";
           prose.appendChild(ul);
+          if (snrObj && snrObj.reason) {
+            var rsn = document.createElement("div");
+            rsn.className = "snr-reason";
+            setTypoNodes(rsn, snrObj.reason);
+            prose.appendChild(rsn);
+          }
           card.appendChild(prose);
 
           var tagsRow = document.createElement("div");
@@ -766,6 +824,7 @@
         state.substantive.forEach(function (s) { params.append("substantive", s); });
         if (state.source) params.set("source", state.source);
         if (state.q) params.set("q", state.q);
+        if (state.sort) params.set("sort", state.sort);
         try {
           var resp = await fetch(API + "/api/feed?" + params.toString(), { credentials: "include" });
           if (resp.status === 401) {
@@ -779,6 +838,8 @@
           controlsPanel.classList.remove("hidden");
           logoutBtn.classList.remove("hidden");
           state.page = data;
+          if (data.sort) state.sort = data.sort;
+          renderSortOrders(data.sort_orders || SORT_ORDERS, state.sort);
           renderFacets(data.facets || {});
           renderItems(data);
         } catch (err) {
@@ -821,6 +882,17 @@
         loadFeed();
       });
       srcSelect.addEventListener("change", function () { state.source = srcSelect.value; loadFeed(); });
+      if (sortSelect) {
+        sortSelect.addEventListener("change", function () {
+          state.sort = sortSelect.value;
+          try {
+            var u = new URL(location.href);
+            if (state.sort) u.searchParams.set("sort", state.sort); else u.searchParams.delete("sort");
+            history.replaceState(null, "", u.toString());
+          } catch (_e) {}
+          loadFeed();
+        });
+      }
       var qTimer = null;
       searchInput.addEventListener("input", function () {
         clearTimeout(qTimer);
