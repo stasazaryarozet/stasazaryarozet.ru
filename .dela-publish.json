@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T01:51:21+00:00",
+ "at": "2026-12-16T03:08:07+00:00",
  "domain": [
   ".state/engage/azaryarozet/slots.json",
   "config/code_dirs.txt",
@@ -211,6 +211,7 @@
   "knowledge/system/specifications/form/data-metrics.md",
   "knowledge/system/specifications/form/device-frame.md",
   "knowledge/system/specifications/form/editorial-paper.md",
+  "knowledge/system/specifications/form/ess-site.md",
   "knowledge/system/specifications/form/maria-site.md",
   "knowledge/system/specifications/form/olga-manner.md",
   "knowledge/system/specifications/form/olga-site.md",
@@ -470,6 +471,7 @@
   "knowledge/system/specifications/subsystem-marginal-return.md",
   "knowledge/system/specifications/subsystem-media-approval.md",
   "knowledge/system/specifications/subsystem-media-clips.md",
+  "knowledge/system/specifications/subsystem-media-dag.md",
   "knowledge/system/specifications/subsystem-memory-consultation.md",
   "knowledge/system/specifications/subsystem-mesh-fractal-federation.md",
   "knowledge/system/specifications/subsystem-mesh-link.md",
@@ -525,6 +527,7 @@
   "knowledge/system/specifications/subsystem-request-composition.md",
   "knowledge/system/specifications/subsystem-request-derivation.md",
   "knowledge/system/specifications/subsystem-rescue-medium.md",
+  "knowledge/system/specifications/subsystem-router-l2-admission.md",
   "knowledge/system/specifications/subsystem-self-cost.md",
   "knowledge/system/specifications/subsystem-self-exec.md",
   "knowledge/system/specifications/subsystem-signal.md",
@@ -613,6 +616,7 @@
   "knowledge/system/specifications/witness-provenance.md",
   "knowledge/system/specifications/worktree-verify.md",
   "knowledge/system/specifications/world-redundancy.md",
+  "knowledge/system/tag_vocabulary.yaml",
   "knowledge/system/typography/ru.yaml",
   "knowledge/system/vendor/axe-core-4.10.0/SOURCE.yaml",
   "knowledge/system/vendor/axe-core-4.10.0/axe.min.js",
@@ -704,6 +708,6 @@
   "scripts/typography.py",
   "scripts/utils/git_publish.py"
  ],
- "rev": "2347936fa08ce00bb69ecd7f46e12509c020b013",
- "src_oid": "6f31d4ed302d65d7"
+ "rev": "523a513b1b03db56afb63c075e042f9252db1613",
+ "src_oid": "ebce44e27381faf5"
 }
