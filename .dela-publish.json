@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T23:08:23+00:00",
+ "at": "2026-12-16T23:16:01+00:00",
  "domain": [
   ".state/engage/azaryarozet/slots.json",
   "config/code_dirs.txt",
@@ -472,6 +472,7 @@
   "knowledge/system/specifications/subsystem-marginal-return.md",
   "knowledge/system/specifications/subsystem-media-approval.md",
   "knowledge/system/specifications/subsystem-media-clips.md",
+  "knowledge/system/specifications/subsystem-media-dag.md",
   "knowledge/system/specifications/subsystem-memory-consultation.md",
   "knowledge/system/specifications/subsystem-mesh-fractal-federation.md",
   "knowledge/system/specifications/subsystem-mesh-link.md",
@@ -527,6 +528,7 @@
   "knowledge/system/specifications/subsystem-request-composition.md",
   "knowledge/system/specifications/subsystem-request-derivation.md",
   "knowledge/system/specifications/subsystem-rescue-medium.md",
+  "knowledge/system/specifications/subsystem-router-l2-admission.md",
   "knowledge/system/specifications/subsystem-self-cost.md",
   "knowledge/system/specifications/subsystem-self-exec.md",
   "knowledge/system/specifications/subsystem-signal.md",
@@ -708,6 +710,6 @@
   "scripts/typography_numbers.py",
   "scripts/utils/git_publish.py"
  ],
- "rev": "20d3f7b5c17b93d699c4fced9b82bd860168b5aa",
+ "rev": "62e284cb7fd9bb78878a50d45543ceec3cbc00d8",
  "src_oid": "d63a3437ffcba1af"
 }
