@@ -751,6 +751,16 @@
     (function () {
       var THEME_CFG = {"storage_key": "theme.v1", "mode_attr": "data-theme", "mode_values": ["day", "night"], "day_val": "day", "night_val": "night", "toggle_states": ["auto", "day", "night"], "glyphs": {"auto": "◐", "day": "☀", "night": "☾"}, "labels": {"auto": "Тема: авто (по солнцу)", "day": "Тема: дневная", "night": "Тема: ночная"}};
       var SNAP_KEY = "dela.feed.snapshot.v1";
+      var PUB_REV_KEY = "dela.feed.publish_rev.v1";
+      var BUSTED_REV_KEY = "dela.feed.busted_rev.v1";
+      try {
+        var _initU = new URL(location.href);
+        if (_initU.searchParams.has("_r") || _initU.searchParams.has("_v")) {
+          _initU.searchParams.delete("_r");
+          _initU.searchParams.delete("_v");
+          history.replaceState(null, "", _initU.toString());
+        }
+      } catch (_e) {}
       var themeBtn = document.getElementById("theme-toggle");
       function curThemeState() {
         try { return localStorage.getItem(THEME_CFG.storage_key) || "auto"; } catch (_e) { return "auto"; }
@@ -1959,6 +1969,30 @@
         applyLocalView();
       }
 
+      async function checkPortalFreshness() {
+        if (PREVIEW || location.protocol === "file:") return;
+        try {
+          var r = await fetch("/.dela-publish.json?_=" + Date.now(), { cache: "no-store" });
+          if (!r.ok) return;
+          var meta = await r.json();
+          var rev = meta && meta.rev ? String(meta.rev).trim() : "";
+          if (!rev) return;
+          var prev = "";
+          try { prev = localStorage.getItem(PUB_REV_KEY) || ""; } catch (_e) {}
+          try { localStorage.setItem(PUB_REV_KEY, rev); } catch (_e) {}
+          if (prev && prev !== rev) {
+            var already = "";
+            try { already = sessionStorage.getItem(BUSTED_REV_KEY) || ""; } catch (_e) {}
+            if (already !== rev) {
+              try { sessionStorage.setItem(BUSTED_REV_KEY, rev); } catch (_e) {}
+              var nextU = new URL(location.href);
+              nextU.searchParams.set("_v", rev.slice(0, 12));
+              location.replace(nextU.toString());
+            }
+          }
+        } catch (_e) {}
+      }
+
       async function loadFeed(silent) {
         if (PREVIEW) {
           hydrateFromPage(PREVIEW);
@@ -1969,7 +2003,7 @@
         params.set("limit", "200");
         if (state.sort) params.set("sort", state.sort);
         try {
-          var resp = await fetch(API + "/api/feed?" + params.toString(), { credentials: "include" });
+          var resp = await fetch(API + "/api/feed?" + params.toString(), { credentials: "include", cache: "no-store" });
           if (resp.status === 401) {
             showStatus("");
             showAuth();
@@ -1980,7 +2014,8 @@
           hydrateFromPage(data);
           saveSnapshot();
         } catch (err) {
-          if (!state.fullPage) showStatus("Лента недоступна: " + err.message + " (API: " + API + ")");
+          if (state.fullPage) showStatus("Показан кэш — обновление не удалось: " + err.message);
+          else showStatus("Лента недоступна: " + err.message + " (API: " + API + ")");
         }
       }
 
@@ -2009,7 +2044,7 @@
         try { localStorage.removeItem(SNAP_KEY); } catch (_e) {}
         showAuth();
       });
-      document.getElementById("refresh-btn").addEventListener("click", function () { loadFeed(false); });
+      document.getElementById("refresh-btn").addEventListener("click", function () { loadFeed(false); checkPortalFreshness(); });
       if (viewAllBtn) viewAllBtn.addEventListener("click", function () { state.viewMode = "all"; applyLocalView(); });
       if (viewRepubBtn) viewRepubBtn.addEventListener("click", function () { state.viewMode = "republish"; applyLocalView(); });
       if (exportRepubBtn) exportRepubBtn.addEventListener("click", copyRepublishSubset);
@@ -2048,6 +2083,7 @@
       } else {
         loadFeed(false);
       }
+      checkPortalFreshness();
     })();
   </script>
 </body>
