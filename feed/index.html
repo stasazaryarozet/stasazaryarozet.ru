@@ -148,6 +148,7 @@
     }
     .controls {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 12px;
       margin: 16px 0 18px;
       padding: 14px;
@@ -192,6 +193,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 0;
     }
     .facet-label {
       font-size: 0.75rem;
@@ -235,6 +237,7 @@
       border: 1px solid var(--feed-line);
       border-radius: var(--feed-radius);
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 12px;
     }
     .auth-card h2 {
@@ -262,6 +265,7 @@
     }
     .feed-list {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
     }
     .card {
@@ -272,6 +276,81 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      min-width: 0;
+      max-width: 100%;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 380px;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .card.is-republish {
+      border-color: var(--feed-accent);
+      box-shadow: 0 0 0 1px var(--feed-accent-soft);
+    }
+    .subset-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .subset-btn {
+      appearance: none;
+      border: 1px solid var(--feed-line);
+      background: var(--feed-bg);
+      color: var(--feed-muted);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 550;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+    }
+    .subset-btn.active {
+      background: var(--feed-accent);
+      border-color: var(--feed-accent);
+      color: #ffffff;
+      font-weight: 650;
+    }
+    .subset-export {
+      margin-left: auto;
+      font-size: 0.82rem;
+    }
+    .repub-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--feed-line);
+      background: var(--feed-bg);
+      color: var(--feed-muted);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+    }
+    .repub-toggle input[type="checkbox"] {
+      margin: 0;
+      width: 14px;
+      height: 14px;
+      accent-color: var(--feed-accent);
+      cursor: pointer;
+    }
+    .repub-toggle.checked {
+      border-color: var(--feed-accent);
+      background: var(--feed-accent-soft);
+      color: var(--feed-accent);
+    }
+    .revised-badge {
+      font-size: 0.75rem;
+      font-weight: 650;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--feed-accent-soft);
+      color: var(--feed-accent);
+      white-space: nowrap;
     }
     .card-head {
       display: flex;
@@ -359,6 +438,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 0;
     }
     .card-title {
       margin: 0;
@@ -445,9 +525,116 @@
       color: var(--feed-muted);
       overflow-wrap: anywhere;
     }
+    .studio-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--feed-line);
+      min-width: 0;
+    }
+    .studio-dialogue {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .studio-turn {
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .studio-turn.user {
+      background: var(--feed-accent-soft);
+      border-left: 3px solid var(--feed-accent);
+      color: var(--feed-ink);
+    }
+    .studio-turn.assistant {
+      background: var(--feed-bg);
+      border: 1px solid var(--feed-line);
+      color: var(--feed-ink);
+    }
+    .studio-turn-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.73rem;
+      color: var(--feed-muted);
+      margin-bottom: 3px;
+    }
+    .studio-applied {
+      color: var(--feed-formal-ink);
+      font-weight: 650;
+    }
+    .studio-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      min-width: 0;
+    }
+    .studio-input {
+      flex: 1 1 200px;
+      min-width: 0;
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--feed-line);
+      border-radius: 8px;
+      background: var(--feed-bg);
+      color: var(--feed-ink);
+      font: inherit;
+      font-size: 0.88rem;
+    }
+    .studio-input:focus {
+      outline: none;
+      border-color: var(--feed-accent);
+    }
+    .studio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .studio-btn {
+      appearance: none;
+      border: 1px solid var(--feed-line);
+      background: var(--feed-bg);
+      color: var(--feed-ink);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 550;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .studio-btn.primary {
+      background: var(--feed-accent);
+      border-color: var(--feed-accent);
+      color: #ffffff;
+    }
+    .studio-btn:hover {
+      border-color: var(--feed-accent);
+    }
+    .studio-btn[disabled] {
+      opacity: 0.55;
+      cursor: wait;
+    }
+    .studio-status {
+      font-size: 0.76rem;
+      color: var(--feed-muted);
+      overflow-wrap: anywhere;
+    }
     .hidden { display: none !important; }
     @media (max-width: 480px) {
       .prov-badge { margin-left: 0; width: 100%; }
+      .subset-export { margin-left: 0; }
+      .studio-form { flex-direction: column; align-items: stretch; }
+      .studio-input { flex: 1 1 auto; }
     }
   </style>
 </head>
@@ -474,6 +661,11 @@
 <div class="meta-count hidden" id="auth-error"></div>
 </section>
 <section aria-label="Фильтры ленты" class="controls hidden" id="controls-panel">
+<div aria-label="Подмножество ленты" class="subset-bar" role="tablist">
+<button aria-selected="true" class="subset-btn active" id="view-all-btn" role="tab" type="button">Все посты</button>
+<button aria-selected="false" class="subset-btn" id="view-republish-btn" role="tab" type="button">Для перепубликации · <span id="republish-count">0</span></button>
+<button class="btn subset-export hidden" id="export-republish-btn" type="button">Копировать подборку</button>
+</div>
 <div class="search-row">
 <input class="search-input" id="search-input" placeholder="Поиск по заголовку, тексту, тегам…" type="search"/>
 <select aria-label="Сортировка" class="select-input" id="sort-select"></select>
@@ -494,10 +686,11 @@
 <div class="status-banner hidden" id="status-banner" role="status"></div>
 <section aria-live="polite" class="feed-list" id="feed-list"></section>
 </main>
-<script id="feed-bootstrap" type="application/json">{"config": {"schema": "dela.feed_portal.v1", "api_base": "https://feed-api.stasazaryarozet.ru", "auth_mode": "public", "refresh_interval_s": 300, "default_level": "standard", "detail_levels": [{"id": "headline", "order": 0, "label_ru": "Тезис", "is_default": false}, {"id": "brief", "order": 1, "label_ru": "Кратко", "is_default": false}, {"id": "standard", "order": 2, "label_ru": "Стандарт", "is_default": true}, {"id": "detailed", "order": 3, "label_ru": "Подробно", "is_default": false}, {"id": "raw", "order": 4, "label_ru": "Исходник", "is_default": false}], "accessibility": {"label_ru": "Доступнее", "back_label": "↩", "tooltip_ru": "Сделать текст ещё доступнее (можно нажимать бесконечно)", "back_tooltip_ru": "Шаг назад по доступности"}, "default_sort": "factuality_snr", "sort_orders": [{"id": "factuality_snr", "label_ru": "Фактичность → Сигнал/шум", "is_default": true, "key_fields": ["+epistemic_group_rank", "+factuality_rank", "-snr", "-timestamp", "+item_key"]}, {"id": "snr", "label_ru": "По SNR", "is_default": false, "key_fields": ["-snr", "-timestamp", "+item_key"]}, {"id": "newest", "label_ru": "Сначала новые", "is_default": false, "key_fields": ["-timestamp", "+epistemic_group_rank", "+factuality_rank", "-snr", "+item_key"]}], "tag_labels": {"formal": {"medium/text": "Текст", "medium/video": "Видео", "medium/audio": "Аудио", "medium/image": "Изображение", "medium/data": "Данные", "medium/mixed": "Смешанное", "format/article": "Статья", "format/thread": "Тред", "format/post": "Пост", "format/video-essay": "Видеоэссе", "format/podcast": "Подкаст", "format/interview": "Интервью", "format/lecture": "Лекция", "format/paper": "Научная работа", "format/filing": "Официальный документ", "format/catalog": "Каталог", "format/dataset": "Набор данных", "format/alert": "Сигнал / алерт", "format/link-aggregator": "Агрегатор ссылок", "format/digest": "Дайджест", "cadence/realtime": "Реалтайм", "cadence/stream": "Поток", "cadence/periodic": "Периодика", "cadence/snapshot": "Снимок", "cadence/catalog": "Справочник", "access/open": "Открытый", "access/paywall-api": "Платный API", "access/oauth-private": "Приватный OAuth", "access/keyed-api": "API с ключом", "language/en": "EN", "language/ru": "RU", "language/de": "DE", "language/multi": "Многоязычный", "language/other": "Другой"}, "substantive": {"domain/ai": "ИИ", "domain/cs": "Computer Science", "domain/math": "Математика", "domain/economics": "Экономика", "domain/finance": "Финансы", "domain/geopolitics": "Геополитика", "domain/science": "Наука", "domain/law": "Право и регуляторика", "domain/osint": "OSINT и расследования", "domain/security": "Безопасность", "domain/medicine": "Медицина и биотех", "domain/energy": "Энергетика и климат", "domain/history": "История", "domain/culture": "Культура и идеи", "domain/philosophy": "Философия", "domain/technology": "Технологии", "domain/policy": "Госполитика", "domain/society": "Общество", "domain/space": "Космос и авиация", "domain/engineering": "Инженерия"}}}, "preview_page": null}</script>
+<script id="feed-bootstrap" type="application/json">{"config": {"schema": "dela.feed_portal.v1", "api_base": "https://feed-api.stasazaryarozet.ru", "auth_mode": "public", "refresh_interval_s": 300, "default_level": "standard", "detail_levels": [{"id": "headline", "order": 0, "label_ru": "Тезис", "is_default": false}, {"id": "brief", "order": 1, "label_ru": "Кратко", "is_default": false}, {"id": "standard", "order": 2, "label_ru": "Стандарт", "is_default": true}, {"id": "detailed", "order": 3, "label_ru": "Подробно", "is_default": false}, {"id": "raw", "order": 4, "label_ru": "Исходник", "is_default": false}], "accessibility": {"label_ru": "Доступнее", "back_label": "↩", "tooltip_ru": "Сделать текст ещё доступнее (можно нажимать бесконечно)", "back_tooltip_ru": "Шаг назад по доступности"}, "post_studio": {"modes": ["auto", "rewrite", "dialogue"], "default_mode": "auto", "max_prompt_chars": 2000, "max_history_turns": 12, "republish_label_ru": "В перепубликацию", "republish_filter_label_ru": "Для перепубликации", "all_posts_label_ru": "Все посты", "export_subset_label_ru": "Копировать подборку", "prompt_placeholder_ru": "Запрос к модели: переписать текст или обсудить пост…", "rewrite_btn_ru": "Изменить текст", "dialogue_btn_ru": "Ответить", "revert_btn_ru": "Исходный текст", "clear_dialogue_btn_ru": "Очистить диалог", "revised_badge_ru": "Изменено моделью"}, "default_sort": "factuality_snr", "sort_orders": [{"id": "factuality_snr", "label_ru": "Фактичность → Сигнал/шум", "is_default": true, "key_fields": ["+epistemic_group_rank", "+factuality_rank", "-snr", "-timestamp", "+item_key"]}, {"id": "snr", "label_ru": "По SNR", "is_default": false, "key_fields": ["-snr", "-timestamp", "+item_key"]}, {"id": "newest", "label_ru": "Сначала новые", "is_default": false, "key_fields": ["-timestamp", "+epistemic_group_rank", "+factuality_rank", "-snr", "+item_key"]}], "tag_labels": {"formal": {"medium/text": "Текст", "medium/video": "Видео", "medium/audio": "Аудио", "medium/image": "Изображение", "medium/data": "Данные", "medium/mixed": "Смешанное", "format/article": "Статья", "format/thread": "Тред", "format/post": "Пост", "format/video-essay": "Видеоэссе", "format/podcast": "Подкаст", "format/interview": "Интервью", "format/lecture": "Лекция", "format/paper": "Научная работа", "format/filing": "Официальный документ", "format/catalog": "Каталог", "format/dataset": "Набор данных", "format/alert": "Сигнал / алерт", "format/link-aggregator": "Агрегатор ссылок", "format/digest": "Дайджест", "cadence/realtime": "Реалтайм", "cadence/stream": "Поток", "cadence/periodic": "Периодика", "cadence/snapshot": "Снимок", "cadence/catalog": "Справочник", "access/open": "Открытый", "access/paywall-api": "Платный API", "access/oauth-private": "Приватный OAuth", "access/keyed-api": "API с ключом", "language/en": "EN", "language/ru": "RU", "language/de": "DE", "language/fr": "FR", "language/ja": "JA", "language/zh": "ZH", "language/multi": "Многоязычный", "language/other": "Другой"}, "substantive": {"domain/ai": "ИИ", "domain/cs": "Computer Science", "domain/math": "Математика", "domain/economics": "Экономика", "domain/finance": "Финансы", "domain/geopolitics": "Геополитика", "domain/science": "Наука", "domain/law": "Право и регуляторика", "domain/osint": "OSINT и расследования", "domain/security": "Безопасность", "domain/medicine": "Медицина и биотех", "domain/energy": "Энергетика и климат", "domain/history": "История", "domain/culture": "Культура и идеи", "domain/philosophy": "Философия", "domain/technology": "Технологии", "domain/policy": "Госполитика", "domain/society": "Общество", "domain/space": "Космос и авиация", "domain/engineering": "Инженерия", "domain/sports": "Спорт и физиология", "domain/design": "Дизайн и архитектура", "domain/arts": "Искусство, музыка и кино", "domain/food": "Пищевая наука и агро", "domain/crafts": "Ремесла и техника"}}}, "preview_page": null}</script>
 <script>
     (function () {
       var THEME_CFG = {"storage_key": "theme.v1", "mode_attr": "data-theme", "mode_values": ["day", "night"], "day_val": "day", "night_val": "night", "toggle_states": ["auto", "day", "night"], "glyphs": {"auto": "◐", "day": "☀", "night": "☾"}, "labels": {"auto": "Тема: авто (по солнцу)", "day": "Тема: дневная", "night": "Тема: ночная"}};
+      var SNAP_KEY = "dela.feed.snapshot.v1";
       var themeBtn = document.getElementById("theme-toggle");
       function curThemeState() {
         try { return localStorage.getItem(THEME_CFG.storage_key) || "auto"; } catch (_e) { return "auto"; }
@@ -529,13 +722,17 @@
       var LEVELS = Array.isArray(CFG.detail_levels) ? CFG.detail_levels : [];
       var DEFAULT_LEVEL = CFG.default_level || "standard";
       var ACCESS = CFG.accessibility || {};
+      var STUDIO = CFG.post_studio || {};
       var SORT_ORDERS = Array.isArray(CFG.sort_orders) ? CFG.sort_orders : [];
       var DEFAULT_SORT = CFG.default_sort || (SORT_ORDERS[0] && SORT_ORDERS[0].id) || "";
       var urlSort = "";
       try { urlSort = new URLSearchParams(location.search).get("sort") || ""; } catch (_e) {}
 
       var state = {
+        fullPage: null,
         page: null,
+        workspace: { schema: "dela.feed_post_workspace.v1", owner: "", updated_at: "", selected_count: 0, items: {} },
+        viewMode: "all",
         formal: new Set(),
         substantive: new Set(),
         source: "",
@@ -565,6 +762,10 @@
       var sortSelect = document.getElementById("sort-select");
       var searchInput = document.getElementById("search-input");
       var logoutBtn = document.getElementById("logout-btn");
+      var viewAllBtn = document.getElementById("view-all-btn");
+      var viewRepubBtn = document.getElementById("view-republish-btn");
+      var repubCountEl = document.getElementById("republish-count");
+      var exportRepubBtn = document.getElementById("export-republish-btn");
 
       function renderSortOrders(orders, activeId) {
         if (!sortSelect) return;
@@ -611,6 +812,151 @@
         for (var k in m) { if (hasOwn.call(m, k)) out.push([k, m[k]]); }
         return out;
       }
+      function mergeObj() {
+        var out = {};
+        for (var i = 0; i < arguments.length; i += 1) {
+          var src = arguments[i];
+          if (!src) continue;
+          for (var k in src) { if (hasOwn.call(src, k)) out[k] = src[k]; }
+        }
+        return out;
+      }
+
+      function countSelected() {
+        var map = (state.workspace && state.workspace.items) || {};
+        var n = 0;
+        for (var k in map) {
+          if (hasOwn.call(map, k) && map[k] && map[k].selected_for_republish) n += 1;
+        }
+        return n;
+      }
+
+      function updateSubsetBar() {
+        var n = countSelected();
+        if (repubCountEl) repubCountEl.textContent = String(n);
+        if (viewAllBtn) {
+          viewAllBtn.classList.toggle("active", state.viewMode === "all");
+          viewAllBtn.setAttribute("aria-selected", state.viewMode === "all" ? "true" : "false");
+        }
+        if (viewRepubBtn) {
+          viewRepubBtn.classList.toggle("active", state.viewMode === "republish");
+          viewRepubBtn.setAttribute("aria-selected", state.viewMode === "republish" ? "true" : "false");
+        }
+        if (exportRepubBtn) exportRepubBtn.classList.toggle("hidden", n <= 0);
+      }
+
+      function saveSnapshot() {
+        if (PREVIEW || !state.fullPage) return;
+        try {
+          var slim = mergeObj(state.fullPage, { workspace: state.workspace });
+          localStorage.setItem(SNAP_KEY, JSON.stringify({ ts: Date.now(), page: slim }));
+        } catch (_e) {}
+      }
+
+      function loadSnapshot() {
+        if (PREVIEW) return null;
+        try {
+          var raw = localStorage.getItem(SNAP_KEY);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.page && Array.isArray(parsed.page.items)) return parsed.page;
+        } catch (_e) {}
+        return null;
+      }
+
+      function sortItemsLocally(items, sortId) {
+        var arr = items.slice();
+        function tsOf(it) {
+          var d = Date.parse(it.published_at || it.fetched_at || "");
+          return isNaN(d) ? 0 : d;
+        }
+        function snrOf(it) {
+          return (it.snr && typeof it.snr.score === "number") ? it.snr.score : -1;
+        }
+        function grpOf(it) {
+          return (it.factuality && typeof it.factuality.group_rank === "number") ? it.factuality.group_rank : 1;
+        }
+        function frOf(it) {
+          return (it.factuality && typeof it.factuality.factuality_rank === "number") ? it.factuality.factuality_rank : 99;
+        }
+        arr.sort(function (a, b) {
+          if (sortId === "snr") {
+            return (snrOf(b) - snrOf(a)) || (tsOf(b) - tsOf(a)) || String(a.item_key || "").localeCompare(String(b.item_key || ""));
+          }
+          if (sortId === "newest") {
+            return (tsOf(b) - tsOf(a)) || (grpOf(a) - grpOf(b)) || (frOf(a) - frOf(b)) || (snrOf(b) - snrOf(a));
+          }
+          return (grpOf(a) - grpOf(b)) || (frOf(a) - frOf(b)) || (snrOf(b) - snrOf(a)) || (tsOf(b) - tsOf(a)) || String(a.item_key || "").localeCompare(String(b.item_key || ""));
+        });
+        return arr;
+      }
+
+      function computeFacetsLocally(items) {
+        var formal = {}, substantive = {}, sources = {}, source_labels = {};
+        items.forEach(function (it) {
+          var t = it.tags || {};
+          (t.formal || []).forEach(function (f) { formal[f] = (formal[f] || 0) + 1; });
+          (t.substantive || []).forEach(function (s) { substantive[s] = (substantive[s] || 0) + 1; });
+          if (it.source_id) {
+            sources[it.source_id] = (sources[it.source_id] || 0) + 1;
+            if (it.source_label) source_labels[it.source_id] = it.source_label;
+          }
+        });
+        function sortMap(m) {
+          var out = {};
+          entriesOf(m).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); }).forEach(function (kv) { out[kv[0]] = kv[1]; });
+          return out;
+        }
+        return {
+          formal: sortMap(formal),
+          substantive: sortMap(substantive),
+          sources: sortMap(sources),
+          source_labels: source_labels
+        };
+      }
+
+      function applyLocalView() {
+        if (!state.fullPage) return;
+        var allItems = Array.isArray(state.fullPage.items) ? state.fullPage.items : [];
+        var wsMap = (state.workspace && state.workspace.items) || {};
+        var qLow = state.q ? state.q.toLowerCase() : "";
+        var filtered = allItems.filter(function (it) {
+          if (state.viewMode === "republish") {
+            var w = wsMap[it.item_key];
+            if (!w || !w.selected_for_republish) return false;
+          }
+          if (state.source && it.source_id !== state.source) return false;
+          var t = it.tags || {};
+          var ok = true;
+          state.formal.forEach(function (f) { if ((t.formal || []).indexOf(f) === -1) ok = false; });
+          state.substantive.forEach(function (s) { if ((t.substantive || []).indexOf(s) === -1) ok = false; });
+          if (qLow) {
+            var w2 = wsMap[it.item_key];
+            var revTxt = (w2 && w2.revised_projection) ? (w2.revised_projection.headline_ru + " " + w2.revised_projection.text) : "";
+            var dp = it.default_projection || {};
+            var hay = ((it.title || "") + " " + (dp.headline_ru || "") + " " + (dp.text || "") + " " + revTxt + " " + (it.source_label || it.source_id || "")).toLowerCase();
+            if (hay.indexOf(qLow) === -1) ok = false;
+          }
+          return ok;
+        });
+        var sorted = sortItemsLocally(filtered, state.sort);
+        var imp = 0;
+        sorted.forEach(function (it) { if (it.factuality && it.factuality.group === "impeccable") imp += 1; });
+        var facets = (state.viewMode === "all" && !state.source && !qLow && state.formal.size === 0 && state.substantive.size === 0 && state.fullPage.facets)
+          ? state.fullPage.facets
+          : computeFacetsLocally(sorted);
+        var viewPage = mergeObj(state.fullPage, {
+          items: sorted,
+          total: sorted.length,
+          sort: state.sort,
+          facets: facets,
+          group_counts: { impeccable: imp, non_impeccable: sorted.length - imp }
+        });
+        state.page = viewPage;
+        updateSubsetBar();
+        renderFacets(facets);
+        renderItems(viewPage);
+      }
 
       function renderFacets(facets) {
         formalBox.innerHTML = "";
@@ -623,7 +969,7 @@
           b.textContent = tagLabel("formal", kv[0]) + "\u00A0·\u00A0" + kv[1];
           b.addEventListener("click", function () {
             if (state.formal.has(kv[0])) state.formal.delete(kv[0]); else state.formal.add(kv[0]);
-            loadFeed();
+            applyLocalView();
           });
           formalBox.appendChild(b);
         });
@@ -635,7 +981,7 @@
           b.textContent = tagLabel("substantive", kv[0]) + "\u00A0·\u00A0" + kv[1];
           b.addEventListener("click", function () {
             if (state.substantive.has(kv[0])) state.substantive.delete(kv[0]); else state.substantive.add(kv[0]);
-            loadFeed();
+            applyLocalView();
           });
           substBox.appendChild(b);
         });
@@ -651,13 +997,208 @@
         });
       }
 
+      async function toggleRepublish(itemKey, selected, cardEl, lblEl) {
+        state.workspace.items = state.workspace.items || {};
+        var prev = state.workspace.items[itemKey] ? mergeObj(state.workspace.items[itemKey]) : null;
+        var cur = prev || { item_key: itemKey, selected_for_republish: false, selected_at: "", revised_projection: null, dialogue: [], updated_at: "" };
+        state.workspace.items[itemKey] = mergeObj(cur, {
+          selected_for_republish: Boolean(selected),
+          selected_at: selected ? new Date().toISOString() : ""
+        });
+        if (cardEl) cardEl.classList.toggle("is-republish", Boolean(selected));
+        if (lblEl) lblEl.classList.toggle("checked", Boolean(selected));
+        updateSubsetBar();
+        saveSnapshot();
+        if (state.viewMode === "republish" && !selected) applyLocalView();
+        if (PREVIEW) return;
+        try {
+          var resp = await fetch(API + "/api/workspace/select", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json", "X-Dela-CSRF": "1" },
+            body: JSON.stringify({ item_key: itemKey, selected: Boolean(selected) })
+          });
+          if (resp.status === 401) { showAuth(); return; }
+          var data = await resp.json();
+          if (!resp.ok) throw new Error(data.why || data.error || ("HTTP " + resp.status));
+          if (data.item) state.workspace.items[itemKey] = data.item;
+          state.workspace.updated_at = data.updated_at || new Date().toISOString();
+          updateSubsetBar();
+          saveSnapshot();
+        } catch (err) {
+          if (prev) state.workspace.items[itemKey] = prev; else delete state.workspace.items[itemKey];
+          if (cardEl) {
+            cardEl.classList.toggle("is-republish", Boolean(prev && prev.selected_for_republish));
+            var chk = cardEl.querySelector('.repub-toggle input[type="checkbox"]');
+            if (chk) chk.checked = Boolean(prev && prev.selected_for_republish);
+          }
+          if (lblEl) lblEl.classList.toggle("checked", Boolean(prev && prev.selected_for_republish));
+          updateSubsetBar();
+          showStatus("Не удалось сохранить выбор: " + err.message);
+        }
+      }
+
+      async function sendStudioPrompt(itemKey, promptText, mode, cardEl) {
+        var sStat = cardEl.querySelector(".studio-status");
+        var btns = cardEl.querySelectorAll(".studio-btn");
+        btns.forEach(function (b) { b.disabled = true; });
+        state.workspace.items = state.workspace.items || {};
+        var prev = state.workspace.items[itemKey] ? JSON.parse(JSON.stringify(state.workspace.items[itemKey])) : null;
+        var base = prev || { item_key: itemKey, selected_for_republish: false, selected_at: "", revised_projection: null, dialogue: [], updated_at: "" };
+        var optimistic = mergeObj(base, {
+          dialogue: (base.dialogue || []).concat([{
+            id: "pending-" + Date.now(),
+            role: "user",
+            mode: mode,
+            text: promptText,
+            applied_revision: false,
+            model: "",
+            ts: new Date().toISOString()
+          }])
+        });
+        state.workspace.items[itemKey] = optimistic;
+        paintStudioDialogue(itemKey, cardEl);
+        if (sStat) {
+          sStat.textContent = mode === "rewrite" ? "Модель переписывает текст…" : "Модель отвечает…";
+          sStat.classList.remove("hidden");
+        }
+        try {
+          if (PREVIEW) {
+            var dp0 = state.defaultProjByItem[itemKey] || {};
+            var isRw = (mode === "rewrite");
+            var simRev = isRw ? {
+              headline_ru: dp0.headline_ru || "",
+              text: "[Правка · " + promptText + "] " + (dp0.text || ""),
+              key_facts: dp0.key_facts || [],
+              model: "preview-studio",
+              updated_at: new Date().toISOString()
+            } : base.revised_projection;
+            state.workspace.items[itemKey] = mergeObj(optimistic, {
+              revised_projection: simRev,
+              dialogue: optimistic.dialogue.concat([{
+                id: "sim-" + Date.now(),
+                role: "assistant",
+                mode: isRw ? "rewrite" : "dialogue",
+                text: isRw ? "Текст обновлён по запросу." : ("Ответ по посту: " + promptText),
+                applied_revision: isRw,
+                model: "preview-studio",
+                ts: new Date().toISOString()
+              }])
+            });
+            if (isRw) {
+              state.activeLevelByItem[itemKey] = DEFAULT_LEVEL;
+              state.activeAccessByItem[itemKey] = 0;
+              paintCardContent(itemKey, effectiveDefaultProj(itemKey, dp0), cardEl);
+            }
+            paintStudioDialogue(itemKey, cardEl);
+            if (sStat) sStat.classList.add("hidden");
+            return;
+          }
+          var resp = await fetch(API + "/api/workspace/llm", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json", "X-Dela-CSRF": "1" },
+            body: JSON.stringify({ item_key: itemKey, prompt: promptText, mode: mode })
+          });
+          if (resp.status === 401) { showAuth(); return; }
+          var data = await resp.json();
+          if (!resp.ok) throw new Error(data.why || data.error || ("HTTP " + resp.status));
+          if (data.item) state.workspace.items[itemKey] = data.item;
+          state.workspace.updated_at = new Date().toISOString();
+          if (data.action === "rewrite") {
+            state.activeLevelByItem[itemKey] = DEFAULT_LEVEL;
+            state.activeAccessByItem[itemKey] = 0;
+            paintCardContent(itemKey, effectiveDefaultProj(itemKey, state.defaultProjByItem[itemKey]), cardEl);
+          }
+          paintStudioDialogue(itemKey, cardEl);
+          saveSnapshot();
+          if (sStat) {
+            var ms = (typeof data.elapsed_ms === "number") ? (Math.round(data.elapsed_ms) + " мс") : "";
+            sStat.textContent = [data.model || "", ms].filter(Boolean).join(" · ");
+            sStat.classList.toggle("hidden", !sStat.textContent);
+          }
+        } catch (err) {
+          if (prev) state.workspace.items[itemKey] = prev; else delete state.workspace.items[itemKey];
+          paintStudioDialogue(itemKey, cardEl);
+          if (sStat) {
+            sStat.textContent = "Ошибка модели: " + err.message;
+            sStat.classList.remove("hidden");
+          }
+        } finally {
+          btns.forEach(function (b) { b.disabled = false; });
+        }
+      }
+
+      async function revertStudioTarget(itemKey, target, cardEl) {
+        var sStat = cardEl.querySelector(".studio-status");
+        state.workspace.items = state.workspace.items || {};
+        var prev = state.workspace.items[itemKey] ? JSON.parse(JSON.stringify(state.workspace.items[itemKey])) : null;
+        if (!prev) return;
+        var nextLocal = mergeObj(prev, target === "revision" ? { revised_projection: null } : { dialogue: [] });
+        state.workspace.items[itemKey] = nextLocal;
+        if (target === "revision") {
+          state.activeLevelByItem[itemKey] = DEFAULT_LEVEL;
+          state.activeAccessByItem[itemKey] = 0;
+          paintCardContent(itemKey, effectiveDefaultProj(itemKey, state.defaultProjByItem[itemKey]), cardEl);
+        }
+        paintStudioDialogue(itemKey, cardEl);
+        saveSnapshot();
+        if (PREVIEW) return;
+        try {
+          var resp = await fetch(API + "/api/workspace/revert", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json", "X-Dela-CSRF": "1" },
+            body: JSON.stringify({ item_key: itemKey, target: target })
+          });
+          if (resp.status === 401) { showAuth(); return; }
+          var data = await resp.json();
+          if (!resp.ok) throw new Error(data.why || data.error || ("HTTP " + resp.status));
+          if (data.item) state.workspace.items[itemKey] = data.item;
+          paintStudioDialogue(itemKey, cardEl);
+          saveSnapshot();
+        } catch (err) {
+          state.workspace.items[itemKey] = prev;
+          paintCardContent(itemKey, effectiveDefaultProj(itemKey, state.defaultProjByItem[itemKey]), cardEl);
+          paintStudioDialogue(itemKey, cardEl);
+          if (sStat) { sStat.textContent = "Ошибка отката: " + err.message; sStat.classList.remove("hidden"); }
+        }
+      }
+
+      function copyRepublishSubset() {
+        var allItems = (state.fullPage && Array.isArray(state.fullPage.items)) ? state.fullPage.items : [];
+        var wsMap = (state.workspace && state.workspace.items) || {};
+        var blocks = [];
+        allItems.forEach(function (it) {
+          var w = wsMap[it.item_key];
+          if (!w || !w.selected_for_republish) return;
+          var dp = it.default_projection || {};
+          var rev = w.revised_projection;
+          var head = (rev && rev.headline_ru) ? rev.headline_ru : (dp.headline_ru || it.title || it.item_key);
+          var body = (rev && rev.text) ? rev.text : (dp.text || "");
+          var src = it.source_label || it.source_id || "";
+          var link = it.url ? ("\n\nИсточник (" + src + "): " + it.url) : "";
+          blocks.push("## " + head + "\n\n" + body + link);
+        });
+        if (!blocks.length) return;
+        var md = blocks.join("\n\n---\n\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(md).then(function () {
+            showStatus("Скопировано в буфер постов для перепубликации: " + blocks.length);
+            setTimeout(function () { showStatus(""); }, 2800);
+          }).catch(function () {
+            showStatus("Буфер недоступен — отмечено постов: " + blocks.length);
+          });
+        }
+      }
+
       async function requestDetail(itemKey, levelId, accLevel, cardEl, prevText) {
         var acc = (typeof accLevel === "number" && accLevel >= 0) ? Math.floor(accLevel) : 0;
         var ck = cacheKeyOf(levelId, acc);
         if (acc === 0 && levelId === DEFAULT_LEVEL && state.defaultProjByItem[itemKey]) {
           state.activeLevelByItem[itemKey] = levelId;
           state.activeAccessByItem[itemKey] = 0;
-          paintCardContent(itemKey, state.defaultProjByItem[itemKey], cardEl);
+          paintCardContent(itemKey, effectiveDefaultProj(itemKey, state.defaultProjByItem[itemKey]), cardEl);
           return;
         }
         var cached = (state.lazyCacheByItem[itemKey] || {})[ck];
@@ -810,16 +1351,82 @@
         if (bBtn) bBtn.classList.toggle("hidden", activeAcc <= 0);
         var prov = cardEl.querySelector(".prov-badge");
         if (prov) {
-          var mode = activeAcc > 0
-            ? (accLbl.toLowerCase() + " ×" + activeAcc + " · " + (proj.cache_hit ? "cache" : "live"))
-            : (activeLv === DEFAULT_LEVEL ? "default" : (proj.cache_hit ? "lazy · cache" : "lazy · live"));
+          var mode = proj._is_revised
+            ? "edited"
+            : (activeAcc > 0
+              ? (accLbl.toLowerCase() + " ×" + activeAcc + " · " + (proj.cache_hit ? "cache" : "live"))
+              : (activeLv === DEFAULT_LEVEL ? "default" : (proj.cache_hit ? "lazy · cache" : "lazy · live")));
           prov.textContent = (proj.model ? proj.model + " · " : "") + mode;
         }
+      }
+      function effectiveDefaultProj(itemKey, dp) {
+        var ws = (state.workspace && state.workspace.items) ? state.workspace.items[itemKey] : null;
+        if (ws && ws.revised_projection && ws.revised_projection.text) {
+          return {
+            detail_level: DEFAULT_LEVEL,
+            accessibility_level: 0,
+            headline_ru: ws.revised_projection.headline_ru || (dp && dp.headline_ru) || "",
+            text: ws.revised_projection.text,
+            key_facts: (ws.revised_projection.key_facts && ws.revised_projection.key_facts.length)
+              ? ws.revised_projection.key_facts
+              : ((dp && dp.key_facts) || []),
+            model: ws.revised_projection.model || "studio",
+            _is_revised: true
+          };
+        }
+        return dp || {};
+      }
+
+      function paintStudioDialogue(itemKey, cardEl) {
+        var dlgBox = cardEl.querySelector(".studio-dialogue");
+        var clearBtn = cardEl.querySelector(".studio-clear-btn");
+        var revBadge = cardEl.querySelector(".revised-badge");
+        var revBtn = cardEl.querySelector(".revert-rev-btn");
+        var ws = (state.workspace && state.workspace.items) ? state.workspace.items[itemKey] : null;
+        var hasRev = Boolean(ws && ws.revised_projection && ws.revised_projection.text);
+        if (revBadge) revBadge.classList.toggle("hidden", !hasRev);
+        if (revBtn) revBtn.classList.toggle("hidden", !hasRev);
+        var turns = (ws && Array.isArray(ws.dialogue)) ? ws.dialogue : [];
+        if (clearBtn) clearBtn.classList.toggle("hidden", turns.length === 0);
+        if (!dlgBox) return;
+        dlgBox.innerHTML = "";
+        dlgBox.classList.toggle("hidden", turns.length === 0);
+        turns.forEach(function (t) {
+          var div = document.createElement("div");
+          div.className = "studio-turn " + (t.role === "user" ? "user" : "assistant");
+          var meta = document.createElement("div");
+          meta.className = "studio-turn-meta";
+          var who = document.createElement("span");
+          who.textContent = t.role === "user" ? "Вы" : "Модель";
+          meta.appendChild(who);
+          if (t.applied_revision) {
+            var ap = document.createElement("span");
+            ap.className = "studio-applied";
+            ap.textContent = "✓ текст обновлён";
+            meta.appendChild(ap);
+          }
+          if (t.model) {
+            var md = document.createElement("span");
+            md.textContent = t.model;
+            meta.appendChild(md);
+          }
+          if (t.ts) {
+            var ts = document.createElement("span");
+            ts.textContent = fmtDate(t.ts);
+            meta.appendChild(ts);
+          }
+          div.appendChild(meta);
+          var txt = document.createElement("div");
+          setTypoNodes(txt, t.text || "");
+          div.appendChild(txt);
+          dlgBox.appendChild(div);
+        });
       }
 
       function renderItems(page) {
         feedList.innerHTML = "";
         if (page.accessibility && page.accessibility.label_ru) ACCESS = page.accessibility;
+        if (page.post_studio && page.post_studio.republish_label_ru) STUDIO = page.post_studio;
         var items = Array.isArray(page.items) ? page.items : [];
         var gCounts = page.group_counts || null;
         var epLabels = page.epistemic_labels || { groups: {}, classes: {} };
@@ -829,12 +1436,15 @@
         }
         feedCount.textContent = countTxt;
         if (!items.length) {
-          showStatus("По выбранным фильтрам записей нет.");
+          showStatus(state.viewMode === "republish"
+            ? "В подмножестве для перепубликации пока нет постов — отметьте нужные галкой."
+            : "По выбранным фильтрам записей нет.");
           return;
         }
         showStatus("");
         var showGroups = (page.sort === "factuality_snr" || !page.sort);
         var lastGroup = "";
+        var frag = document.createDocumentFragment();
         items.forEach(function (it) {
           var fac = it.factuality || null;
           var grp = (fac && fac.group === "impeccable") ? "impeccable" : "non_impeccable";
@@ -845,15 +1455,18 @@
             var glbl = (epLabels.groups && epLabels.groups[grp]) || (grp === "impeccable" ? "Безупречная фактичность" : "Отдельная группа · с оговорками или требует проверки");
             var gcnt = gCounts ? (gCounts[grp] || 0) : "";
             gh.textContent = bindRuShortWords(glbl + (gcnt !== "" ? " (" + gcnt + ")" : ""));
-            feedList.appendChild(gh);
+            frag.appendChild(gh);
           }
+          var ws = (state.workspace && state.workspace.items) ? state.workspace.items[it.item_key] : null;
+          var isSel = Boolean(ws && ws.selected_for_republish);
           var card = document.createElement("article");
-          card.className = "card";
+          card.className = "card" + (isSel ? " is-republish" : "");
+          card.setAttribute("data-item-key", it.item_key);
           var dp = it.default_projection || {};
           state.defaultProjByItem[it.item_key] = dp;
           var activeLv = state.activeLevelByItem[it.item_key] || DEFAULT_LEVEL;
           var activeAcc = state.activeAccessByItem[it.item_key] || 0;
-          var curProj = ((state.lazyCacheByItem[it.item_key] || {})[cacheKeyOf(activeLv, activeAcc)]) || dp;
+          var curProj = ((state.lazyCacheByItem[it.item_key] || {})[cacheKeyOf(activeLv, activeAcc)]) || effectiveDefaultProj(it.item_key, dp);
 
           var head = document.createElement("div");
           head.className = "card-head";
@@ -868,8 +1481,29 @@
             meta.appendChild(sp);
           });
           head.appendChild(meta);
+
           var badges = document.createElement("div");
           badges.className = "badge-group";
+          var repubLbl = document.createElement("label");
+          repubLbl.className = "repub-toggle" + (isSel ? " checked" : "");
+          var repubChk = document.createElement("input");
+          repubChk.type = "checkbox";
+          repubChk.checked = isSel;
+          repubChk.setAttribute("aria-label", (STUDIO && STUDIO.republish_label_ru) || "В перепубликацию");
+          var repubTxt = document.createElement("span");
+          repubTxt.textContent = (STUDIO && STUDIO.republish_label_ru) || "В перепубликацию";
+          repubChk.addEventListener("change", function () {
+            toggleRepublish(it.item_key, repubChk.checked, card, repubLbl);
+          });
+          repubLbl.appendChild(repubChk);
+          repubLbl.appendChild(repubTxt);
+          badges.appendChild(repubLbl);
+
+          var revBadge = document.createElement("span");
+          revBadge.className = "revised-badge hidden";
+          revBadge.textContent = (STUDIO && STUDIO.revised_badge_ru) || "Изменено моделью";
+          badges.appendChild(revBadge);
+
           var origins = Array.isArray(it.subscription_origins) ? it.subscription_origins : [];
           if (origins.indexOf("idiosyncratic") !== -1) {
             var ob = document.createElement("span");
@@ -945,7 +1579,7 @@
             sp.type = "button";
             sp.className = "pill formal";
             sp.textContent = tagLabel("formal", tg);
-            sp.addEventListener("click", function () { state.formal.add(tg); loadFeed(); });
+            sp.addEventListener("click", function () { state.formal.add(tg); applyLocalView(); });
             tagsRow.appendChild(sp);
           });
           (tObj.substantive || []).forEach(function (tg) {
@@ -953,7 +1587,7 @@
             sp.type = "button";
             sp.className = "pill substantive";
             sp.textContent = tagLabel("substantive", tg);
-            sp.addEventListener("click", function () { state.substantive.add(tg); loadFeed(); });
+            sp.addEventListener("click", function () { state.substantive.add(tg); applyLocalView(); });
             tagsRow.appendChild(sp);
           });
           card.appendChild(tagsRow);
@@ -971,7 +1605,7 @@
               if (lv.is_default) {
                 state.activeLevelByItem[it.item_key] = lv.id;
                 state.activeAccessByItem[it.item_key] = 0;
-                paintCardContent(it.item_key, dp, card);
+                paintCardContent(it.item_key, effectiveDefaultProj(it.item_key, dp), card);
               } else {
                 requestDetail(it.item_key, lv.id, 0, card, "");
               }
@@ -990,7 +1624,7 @@
           simplerBtn.addEventListener("click", function () {
             var curLv = state.activeLevelByItem[it.item_key] || DEFAULT_LEVEL;
             var curAcc = state.activeAccessByItem[it.item_key] || 0;
-            var curObj = ((state.lazyCacheByItem[it.item_key] || {})[cacheKeyOf(curLv, curAcc)]) || (curLv === DEFAULT_LEVEL && curAcc === 0 ? dp : null);
+            var curObj = ((state.lazyCacheByItem[it.item_key] || {})[cacheKeyOf(curLv, curAcc)]) || (curLv === DEFAULT_LEVEL && curAcc === 0 ? effectiveDefaultProj(it.item_key, dp) : null);
             var bodyNode = card.querySelector(".card-body");
             var prevTxt = (curObj && curObj.text) ? curObj.text : (bodyNode ? bodyNode.textContent : "");
             requestDetail(it.item_key, curLv, curAcc + 1, card, prevTxt);
@@ -1012,36 +1646,98 @@
             var targetAcc = curAcc - 1;
             if (targetAcc === 0 && curLv === DEFAULT_LEVEL) {
               state.activeAccessByItem[it.item_key] = 0;
-              paintCardContent(it.item_key, dp, card);
+              paintCardContent(it.item_key, effectiveDefaultProj(it.item_key, dp), card);
             } else {
               requestDetail(it.item_key, curLv, targetAcc, card, "");
             }
           });
           dbar.appendChild(backBtn);
+
+          var revBtn = document.createElement("button");
+          revBtn.type = "button";
+          revBtn.className = "detail-btn revert-rev-btn hidden";
+          revBtn.textContent = "↩ " + ((STUDIO && STUDIO.revert_btn_ru) || "Исходный текст");
+          revBtn.addEventListener("click", function () {
+            revertStudioTarget(it.item_key, "revision", card);
+          });
+          dbar.appendChild(revBtn);
+
           var prov = document.createElement("span");
           prov.className = "prov-badge";
           dbar.appendChild(prov);
           card.appendChild(dbar);
 
-          paintCardContent(it.item_key, curProj, card);
-          feedList.appendChild(card);
-        });
-      }
+          var studioBox = document.createElement("div");
+          studioBox.className = "studio-box";
+          var dlg = document.createElement("div");
+          dlg.className = "studio-dialogue hidden";
+          studioBox.appendChild(dlg);
 
-      function filterPreview(page) {
-        var items = (page.items || []).filter(function (it) {
-          if (state.source && it.source_id !== state.source) return false;
-          var t = it.tags || {};
-          var ok = true;
-          state.formal.forEach(function (f) { if ((t.formal || []).indexOf(f) === -1) ok = false; });
-          state.substantive.forEach(function (s) { if ((t.substantive || []).indexOf(s) === -1) ok = false; });
-          if (state.q) {
-            var hay = ((it.title || "") + " " + ((it.default_projection || {}).text || "")).toLowerCase();
-            if (hay.indexOf(state.q.toLowerCase()) === -1) ok = false;
-          }
-          return ok;
+          var sForm = document.createElement("form");
+          sForm.className = "studio-form";
+          var sInp = document.createElement("input");
+          sInp.type = "text";
+          sInp.className = "studio-input";
+          sInp.maxLength = (STUDIO && STUDIO.max_prompt_chars) || 2000;
+          sInp.placeholder = (STUDIO && STUDIO.prompt_placeholder_ru) || "Запрос к модели: переписать текст или обсудить пост…";
+          var sActs = document.createElement("div");
+          sActs.className = "studio-actions";
+
+          var rwBtn = document.createElement("button");
+          rwBtn.type = "button";
+          rwBtn.className = "studio-btn primary";
+          rwBtn.textContent = (STUDIO && STUDIO.rewrite_btn_ru) || "Изменить текст";
+          rwBtn.addEventListener("click", function () {
+            var q = sInp.value.trim();
+            if (!q) { sInp.focus(); return; }
+            sInp.value = "";
+            sendStudioPrompt(it.item_key, q, "rewrite", card);
+          });
+
+          var dlBtn = document.createElement("button");
+          dlBtn.type = "button";
+          dlBtn.className = "studio-btn";
+          dlBtn.textContent = (STUDIO && STUDIO.dialogue_btn_ru) || "Ответить";
+          dlBtn.addEventListener("click", function () {
+            var q = sInp.value.trim();
+            if (!q) { sInp.focus(); return; }
+            sInp.value = "";
+            sendStudioPrompt(it.item_key, q, "dialogue", card);
+          });
+
+          var clrBtn = document.createElement("button");
+          clrBtn.type = "button";
+          clrBtn.className = "studio-btn studio-clear-btn hidden";
+          clrBtn.textContent = (STUDIO && STUDIO.clear_dialogue_btn_ru) || "Очистить диалог";
+          clrBtn.addEventListener("click", function () {
+            revertStudioTarget(it.item_key, "dialogue", card);
+          });
+
+          sForm.addEventListener("submit", function (ev) {
+            ev.preventDefault();
+            var q = sInp.value.trim();
+            if (!q) return;
+            sInp.value = "";
+            sendStudioPrompt(it.item_key, q, (STUDIO && STUDIO.default_mode) || "auto", card);
+          });
+
+          sActs.appendChild(rwBtn);
+          sActs.appendChild(dlBtn);
+          sActs.appendChild(clrBtn);
+          sForm.appendChild(sInp);
+          sForm.appendChild(sActs);
+          studioBox.appendChild(sForm);
+
+          var sStat = document.createElement("div");
+          sStat.className = "studio-status hidden";
+          studioBox.appendChild(sStat);
+          card.appendChild(studioBox);
+
+          paintCardContent(it.item_key, curProj, card);
+          paintStudioDialogue(it.item_key, card);
+          frag.appendChild(card);
         });
-        return { ...page, items: items, total: items.length };
+        feedList.appendChild(frag);
       }
 
       function showAuth() {
@@ -1052,24 +1748,29 @@
         feedCount.textContent = "";
       }
 
-      async function loadFeed() {
+      function hydrateFromPage(data) {
+        authPanel.classList.add("hidden");
+        controlsPanel.classList.remove("hidden");
+        var curMode = (data.auth_mode || CFG.auth_mode || "passphrase");
+        if (curMode === "public") logoutBtn.classList.add("hidden"); else logoutBtn.classList.remove("hidden");
+        if (data.workspace && typeof data.workspace === "object") {
+          state.workspace = mergeObj({ items: {} }, data.workspace);
+        }
+        if (data.post_studio && typeof data.post_studio === "object") STUDIO = data.post_studio;
+        state.fullPage = data;
+        if (!state.sort && data.sort) state.sort = data.sort;
+        renderSortOrders(data.sort_orders || SORT_ORDERS, state.sort);
+        applyLocalView();
+      }
+
+      async function loadFeed(silent) {
         if (PREVIEW) {
-          authPanel.classList.add("hidden");
-          controlsPanel.classList.remove("hidden");
-          if ((PREVIEW.auth_mode || CFG.auth_mode) === "public") logoutBtn.classList.add("hidden");
-          state.page = filterPreview(PREVIEW);
-          if (PREVIEW.sort) state.sort = PREVIEW.sort;
-          renderSortOrders(PREVIEW.sort_orders || SORT_ORDERS, state.sort);
-          renderFacets(PREVIEW.facets || {});
-          renderItems(state.page);
+          hydrateFromPage(PREVIEW);
           return;
         }
-        showStatus("Загрузка ленты…");
+        if (!silent) showStatus("Загрузка ленты…");
         var params = new URLSearchParams();
-        state.formal.forEach(function (f) { params.append("formal", f); });
-        state.substantive.forEach(function (s) { params.append("substantive", s); });
-        if (state.source) params.set("source", state.source);
-        if (state.q) params.set("q", state.q);
+        params.set("limit", "200");
         if (state.sort) params.set("sort", state.sort);
         try {
           var resp = await fetch(API + "/api/feed?" + params.toString(), { credentials: "include" });
@@ -1080,17 +1781,10 @@
           }
           var data = await resp.json();
           if (!resp.ok) throw new Error(data.why || data.error || ("HTTP " + resp.status));
-          authPanel.classList.add("hidden");
-          controlsPanel.classList.remove("hidden");
-          var curMode = (data.auth_mode || CFG.auth_mode || "passphrase");
-          if (curMode === "public") logoutBtn.classList.add("hidden"); else logoutBtn.classList.remove("hidden");
-          state.page = data;
-          if (data.sort) state.sort = data.sort;
-          renderSortOrders(data.sort_orders || SORT_ORDERS, state.sort);
-          renderFacets(data.facets || {});
-          renderItems(data);
+          hydrateFromPage(data);
+          saveSnapshot();
         } catch (err) {
-          showStatus("Лента недоступна: " + err.message + " (API: " + API + ")");
+          if (!state.fullPage) showStatus("Лента недоступна: " + err.message + " (API: " + API + ")");
         }
       }
 
@@ -1107,7 +1801,7 @@
           var data = await resp.json();
           if (!resp.ok) throw new Error(data.error || ("HTTP " + resp.status));
           passInput.value = "";
-          loadFeed();
+          loadFeed(false);
         } catch (err) {
           authErr.textContent = "Ошибка входа: " + err.message;
           authErr.classList.remove("hidden");
@@ -1116,19 +1810,24 @@
 
       logoutBtn.addEventListener("click", async function () {
         try { await fetch(API + "/api/auth/logout", { method: "POST", credentials: "include" }); } catch (_e) {}
+        try { localStorage.removeItem(SNAP_KEY); } catch (_e) {}
         showAuth();
       });
-      document.getElementById("refresh-btn").addEventListener("click", loadFeed);
+      document.getElementById("refresh-btn").addEventListener("click", function () { loadFeed(false); });
+      if (viewAllBtn) viewAllBtn.addEventListener("click", function () { state.viewMode = "all"; applyLocalView(); });
+      if (viewRepubBtn) viewRepubBtn.addEventListener("click", function () { state.viewMode = "republish"; applyLocalView(); });
+      if (exportRepubBtn) exportRepubBtn.addEventListener("click", copyRepublishSubset);
       document.getElementById("clear-filters-btn").addEventListener("click", function () {
         state.formal.clear();
         state.substantive.clear();
         state.source = "";
         state.q = "";
+        state.viewMode = "all";
         searchInput.value = "";
         srcSelect.value = "";
-        loadFeed();
+        applyLocalView();
       });
-      srcSelect.addEventListener("change", function () { state.source = srcSelect.value; loadFeed(); });
+      srcSelect.addEventListener("change", function () { state.source = srcSelect.value; applyLocalView(); });
       if (sortSelect) {
         sortSelect.addEventListener("change", function () {
           state.sort = sortSelect.value;
@@ -1137,20 +1836,21 @@
             if (state.sort) u.searchParams.set("sort", state.sort); else u.searchParams.delete("sort");
             history.replaceState(null, "", u.toString());
           } catch (_e) {}
-          loadFeed();
+          applyLocalView();
         });
       }
       var qTimer = null;
       searchInput.addEventListener("input", function () {
         clearTimeout(qTimer);
-        qTimer = setTimeout(function () { state.q = searchInput.value.trim(); loadFeed(); }, 220);
+        qTimer = setTimeout(function () { state.q = searchInput.value.trim(); applyLocalView(); }, 40);
       });
 
-      loadFeed();
-      var pollSec = Number(CFG.refresh_interval_s || 0);
-      if (!PREVIEW && pollSec > 0) {
-        setInterval(function () { if (!document.hidden && authPanel.classList.contains("hidden")) loadFeed(); }, pollSec * 1000);
-        document.addEventListener("visibilitychange", function () { if (!document.hidden) loadFeed(); });
+      var snap = loadSnapshot();
+      if (snap) {
+        hydrateFromPage(snap);
+        loadFeed(true);
+      } else {
+        loadFeed(false);
       }
     })();
   </script>
