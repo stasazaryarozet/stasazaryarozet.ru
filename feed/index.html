@@ -1085,14 +1085,28 @@
         return parts.join(", ");
       }
 
-      function usageTooltip(u) {
-        if (!u || !u.measured) return "Токены не зафиксированы у старой записи (⊥)";
+      var BOTTOM_REASONS_RU = {
+        legacy_http_unlogged: "исторический HTTP-вызов до внедрения учёта токенов",
+        legacy_proj_pre_accounting: "проекция создана до внедрения учёта токенов",
+        legacy_tag_pre_accounting: "тегирование выполнено до внедрения учёта токенов",
+        legacy_recog_pre_accounting: "распознавание выполнено до внедрения учёта токенов",
+        vendor_omitted_usage: "провайдер не вернул счётчик токенов в ответе",
+        delegation_not_retained: "артефакт делегации уже очищен с диска"
+      };
+
+      function usageTooltip(u, actId) {
+        if (!u || !u.measured) {
+          var whyKey = (u && u.bottom_reason) ? String(u.bottom_reason) : "";
+          var whyRu = (whyKey && BOTTOM_REASONS_RU[whyKey]) || whyKey || "токен-счётчик отсутствует";
+          return "⊥ (" + whyRu + ")" + (actId ? (" · акт: " + actId) : "");
+        }
         var xs = [];
         if (typeof u.input_tokens === "number") xs.push("вход: " + u.input_tokens);
         if (typeof u.output_tokens === "number") xs.push("выход: " + u.output_tokens);
         if (typeof u.thinking_tokens === "number") xs.push("размышление: " + u.thinking_tokens);
         if (typeof u.total_tokens === "number") xs.push("всего: " + u.total_tokens);
         if (typeof u.batch_size === "number" && u.batch_size > 1) xs.push("доля батча из " + u.batch_size);
+        if (actId) xs.push("свидетель: " + actId);
         return xs.join(", ");
       }
 
@@ -1108,7 +1122,7 @@
           var chip = document.createElement("span");
           chip.className = "llm-chip";
           chip.textContent = roleLabel(row.role) + ": " + (row.model || "⊥") + ", " + fmtTokens(row.usage);
-          chip.title = usageTooltip(row.usage);
+          chip.title = usageTooltip(row.usage, row.act_id || "");
           box.appendChild(chip);
         });
       }
