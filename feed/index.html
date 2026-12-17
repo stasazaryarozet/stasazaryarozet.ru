@@ -629,6 +629,62 @@
       color: var(--feed-muted);
       overflow-wrap: anywhere;
     }
+    .llm-summary-bar {
+      margin: 0 0 12px;
+      padding: 8px 12px;
+      border: 1px solid var(--feed-line);
+      border-radius: 10px;
+      background: var(--feed-card);
+      font-size: 0.82rem;
+      color: var(--feed-ink);
+      min-width: 0;
+    }
+    .llm-summary-bar summary {
+      cursor: pointer;
+      font-weight: 550;
+      color: var(--feed-muted);
+      overflow-wrap: anywhere;
+    }
+    .llm-summary-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--feed-line);
+    }
+    .llm-summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 10px;
+      font-size: 0.78rem;
+      color: var(--feed-muted);
+      overflow-wrap: anywhere;
+    }
+    .llm-summary-row strong {
+      color: var(--feed-ink);
+      font-weight: 600;
+    }
+    .card-llm-trace {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      padding-top: 4px;
+      min-width: 0;
+    }
+    .llm-chip {
+      font-size: 0.72rem;
+      line-height: 1.3;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--feed-line);
+      background: var(--feed-bg);
+      color: var(--feed-muted);
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
     .hidden { display: none !important; }
     @media (max-width: 480px) {
       .prov-badge { margin-left: 0; width: 100%; }
@@ -651,6 +707,10 @@
 <button aria-label="Тема: авто (по солнцу) — переключить" class="theme-toggle" id="theme-toggle" title="Тема: авто (по солнцу) — переключить" type="button">◐</button>
 </div>
 </header>
+<details class="llm-summary-bar hidden" id="llm-summary-bar">
+<summary id="llm-summary-head">Модели и токены</summary>
+<div class="llm-summary-body" id="llm-summary-body"></div>
+</details>
 <section aria-label="Вход в приватную ленту" class="auth-card hidden" id="auth-panel">
 <h2 data-case="plain">Приватная лента</h2>
 <p>Публичная страница не содержит личных подписок. Введите пароль один раз на устройстве — сессия сохранится в защищённой HttpOnly-cookie.</p>
@@ -686,7 +746,7 @@
 <div class="status-banner hidden" id="status-banner" role="status"></div>
 <section aria-live="polite" class="feed-list" id="feed-list"></section>
 </main>
-<script id="feed-bootstrap" type="application/json">{"config": {"schema": "dela.feed_portal.v1", "api_base": "https://feed-api.stasazaryarozet.ru", "auth_mode": "public", "refresh_interval_s": 300, "default_level": "standard", "detail_levels": [{"id": "headline", "order": 0, "label_ru": "Тезис", "is_default": false}, {"id": "brief", "order": 1, "label_ru": "Кратко", "is_default": false}, {"id": "standard", "order": 2, "label_ru": "Стандарт", "is_default": true}, {"id": "detailed", "order": 3, "label_ru": "Подробно", "is_default": false}, {"id": "raw", "order": 4, "label_ru": "Исходник", "is_default": false}], "accessibility": {"label_ru": "Доступнее", "back_label": "↩", "tooltip_ru": "Сделать текст ещё доступнее (можно нажимать бесконечно)", "back_tooltip_ru": "Шаг назад по доступности"}, "post_studio": {"modes": ["auto", "rewrite", "dialogue"], "default_mode": "auto", "max_prompt_chars": 2000, "max_history_turns": 12, "republish_label_ru": "В перепубликацию", "republish_filter_label_ru": "Для перепубликации", "all_posts_label_ru": "Все посты", "export_subset_label_ru": "Копировать подборку", "prompt_placeholder_ru": "Запрос к модели: переписать текст или обсудить пост…", "rewrite_btn_ru": "Изменить текст", "dialogue_btn_ru": "Ответить", "revert_btn_ru": "Исходный текст", "clear_dialogue_btn_ru": "Очистить диалог", "revised_badge_ru": "Изменено моделью"}, "default_sort": "factuality_snr", "sort_orders": [{"id": "factuality_snr", "label_ru": "Фактичность → Сигнал/шум", "is_default": true, "key_fields": ["+epistemic_group_rank", "+factuality_rank", "-snr", "-timestamp", "+item_key"]}, {"id": "snr", "label_ru": "По SNR", "is_default": false, "key_fields": ["-snr", "-timestamp", "+item_key"]}, {"id": "newest", "label_ru": "Сначала новые", "is_default": false, "key_fields": ["-timestamp", "+epistemic_group_rank", "+factuality_rank", "-snr", "+item_key"]}], "tag_labels": {"formal": {"medium/text": "Текст", "medium/video": "Видео", "medium/audio": "Аудио", "medium/image": "Изображение", "medium/data": "Данные", "medium/mixed": "Смешанное", "format/article": "Статья", "format/thread": "Тред", "format/post": "Пост", "format/video-essay": "Видеоэссе", "format/podcast": "Подкаст", "format/interview": "Интервью", "format/lecture": "Лекция", "format/paper": "Научная работа", "format/filing": "Официальный документ", "format/catalog": "Каталог", "format/dataset": "Набор данных", "format/alert": "Сигнал / алерт", "format/link-aggregator": "Агрегатор ссылок", "format/digest": "Дайджест", "cadence/realtime": "Реалтайм", "cadence/stream": "Поток", "cadence/periodic": "Периодика", "cadence/snapshot": "Снимок", "cadence/catalog": "Справочник", "access/open": "Открытый", "access/paywall-api": "Платный API", "access/oauth-private": "Приватный OAuth", "access/keyed-api": "API с ключом", "language/en": "EN", "language/ru": "RU", "language/de": "DE", "language/fr": "FR", "language/ja": "JA", "language/zh": "ZH", "language/multi": "Многоязычный", "language/other": "Другой"}, "substantive": {"domain/ai": "ИИ", "domain/cs": "Computer Science", "domain/math": "Математика", "domain/economics": "Экономика", "domain/finance": "Финансы", "domain/geopolitics": "Геополитика", "domain/science": "Наука", "domain/law": "Право и регуляторика", "domain/osint": "OSINT и расследования", "domain/security": "Безопасность", "domain/medicine": "Медицина и биотех", "domain/energy": "Энергетика и климат", "domain/history": "История", "domain/culture": "Культура и идеи", "domain/philosophy": "Философия", "domain/technology": "Технологии", "domain/policy": "Госполитика", "domain/society": "Общество", "domain/space": "Космос и авиация", "domain/engineering": "Инженерия", "domain/sports": "Спорт и физиология", "domain/design": "Дизайн и архитектура", "domain/arts": "Искусство, музыка и кино", "domain/food": "Пищевая наука и агро", "domain/crafts": "Ремесла и техника"}}}, "preview_page": null}</script>
+<script id="feed-bootstrap" type="application/json">{"config": {"schema": "dela.feed_portal.v1", "api_base": "https://feed-api.stasazaryarozet.ru", "auth_mode": "public", "refresh_interval_s": 300, "default_level": "standard", "detail_levels": [{"id": "headline", "order": 0, "label_ru": "Тезис", "is_default": false}, {"id": "brief", "order": 1, "label_ru": "Кратко", "is_default": false}, {"id": "standard", "order": 2, "label_ru": "Стандарт", "is_default": true}, {"id": "detailed", "order": 3, "label_ru": "Подробно", "is_default": false}, {"id": "raw", "order": 4, "label_ru": "Исходник", "is_default": false}], "accessibility": {"label_ru": "Доступнее", "back_label": "↩", "tooltip_ru": "Сделать текст ещё доступнее (можно нажимать бесконечно)", "back_tooltip_ru": "Шаг назад по доступности"}, "post_studio": {"modes": ["auto", "rewrite", "dialogue"], "default_mode": "auto", "max_prompt_chars": 2000, "max_history_turns": 12, "republish_label_ru": "В перепубликацию", "republish_filter_label_ru": "Для перепубликации", "all_posts_label_ru": "Все посты", "export_subset_label_ru": "Копировать подборку", "prompt_placeholder_ru": "Запрос к модели: переписать текст или обсудить пост…", "rewrite_btn_ru": "Изменить текст", "dialogue_btn_ru": "Ответить", "revert_btn_ru": "Исходный текст", "clear_dialogue_btn_ru": "Очистить диалог", "revised_badge_ru": "Изменено моделью"}, "llm_role_labels": {"item_projector": "Проекция и SNR", "tagger": "Теги", "transcript_verifier": "Проверка расшифровки", "media_reader": "Чтение медиа", "fact_checker": "Факт-чек", "lazy_detail": "Детализация / Доступнее", "post_studio": "Студия поста"}, "default_sort": "factuality_snr", "sort_orders": [{"id": "factuality_snr", "label_ru": "Фактичность → Сигнал/шум", "is_default": true, "key_fields": ["+epistemic_group_rank", "+factuality_rank", "-snr", "-timestamp", "+item_key"]}, {"id": "snr", "label_ru": "По SNR", "is_default": false, "key_fields": ["-snr", "-timestamp", "+item_key"]}, {"id": "newest", "label_ru": "Сначала новые", "is_default": false, "key_fields": ["-timestamp", "+epistemic_group_rank", "+factuality_rank", "-snr", "+item_key"]}], "tag_labels": {"formal": {"medium/text": "Текст", "medium/video": "Видео", "medium/audio": "Аудио", "medium/image": "Изображение", "medium/data": "Данные", "medium/mixed": "Смешанное", "format/article": "Статья", "format/thread": "Тред", "format/post": "Пост", "format/video-essay": "Видеоэссе", "format/podcast": "Подкаст", "format/interview": "Интервью", "format/lecture": "Лекция", "format/paper": "Научная работа", "format/filing": "Официальный документ", "format/catalog": "Каталог", "format/dataset": "Набор данных", "format/alert": "Сигнал / алерт", "format/link-aggregator": "Агрегатор ссылок", "format/digest": "Дайджест", "cadence/realtime": "Реалтайм", "cadence/stream": "Поток", "cadence/periodic": "Периодика", "cadence/snapshot": "Снимок", "cadence/catalog": "Справочник", "access/open": "Открытый", "access/paywall-api": "Платный API", "access/oauth-private": "Приватный OAuth", "access/keyed-api": "API с ключом", "language/en": "EN", "language/ru": "RU", "language/de": "DE", "language/fr": "FR", "language/ja": "JA", "language/zh": "ZH", "language/multi": "Многоязычный", "language/other": "Другой"}, "substantive": {"domain/ai": "ИИ", "domain/cs": "Computer Science", "domain/math": "Математика", "domain/economics": "Экономика", "domain/finance": "Финансы", "domain/geopolitics": "Геополитика", "domain/science": "Наука", "domain/law": "Право и регуляторика", "domain/osint": "OSINT и расследования", "domain/security": "Безопасность", "domain/medicine": "Медицина и биотех", "domain/energy": "Энергетика и климат", "domain/history": "История", "domain/culture": "Культура и идеи", "domain/philosophy": "Философия", "domain/technology": "Технологии", "domain/policy": "Госполитика", "domain/society": "Общество", "domain/space": "Космос и авиация", "domain/engineering": "Инженерия", "domain/sports": "Спорт и физиология", "domain/design": "Дизайн и архитектура", "domain/arts": "Искусство, музыка и кино", "domain/food": "Пищевая наука и агро", "domain/crafts": "Ремесла и техника"}}}, "preview_page": null}</script>
 <script>
     (function () {
       var THEME_CFG = {"storage_key": "theme.v1", "mode_attr": "data-theme", "mode_values": ["day", "night"], "day_val": "day", "night_val": "night", "toggle_states": ["auto", "day", "night"], "glyphs": {"auto": "◐", "day": "☀", "night": "☾"}, "labels": {"auto": "Тема: авто (по солнцу)", "day": "Тема: дневная", "night": "Тема: ночная"}};
@@ -723,6 +783,7 @@
       var DEFAULT_LEVEL = CFG.default_level || "standard";
       var ACCESS = CFG.accessibility || {};
       var STUDIO = CFG.post_studio || {};
+      var ROLE_LABELS = CFG.llm_role_labels || {};
       var SORT_ORDERS = Array.isArray(CFG.sort_orders) ? CFG.sort_orders : [];
       var DEFAULT_SORT = CFG.default_sort || (SORT_ORDERS[0] && SORT_ORDERS[0].id) || "";
       var urlSort = "";
@@ -741,7 +802,8 @@
         activeLevelByItem: {},
         activeAccessByItem: {},
         defaultProjByItem: {},
-        lazyCacheByItem: {}
+        lazyCacheByItem: {},
+        sessionLlmByItem: {}
       };
 
       function cacheKeyOf(levelId, accLv) {
@@ -766,6 +828,9 @@
       var viewRepubBtn = document.getElementById("view-republish-btn");
       var repubCountEl = document.getElementById("republish-count");
       var exportRepubBtn = document.getElementById("export-republish-btn");
+      var llmSummaryBar = document.getElementById("llm-summary-bar");
+      var llmSummaryHead = document.getElementById("llm-summary-head");
+      var llmSummaryBody = document.getElementById("llm-summary-body");
 
       function renderSortOrders(orders, activeId) {
         if (!sortSelect) return;
@@ -997,6 +1062,108 @@
         });
       }
 
+      function roleLabel(role) {
+        return (ROLE_LABELS && ROLE_LABELS[role]) || role || "Модель";
+      }
+
+      function fmtTokens(u) {
+        if (!u || !u.measured) return "токены ⊥";
+        var tot = (typeof u.total_tokens === "number") ? u.total_tokens : ((u.input_tokens || 0) + (u.output_tokens || 0) + (u.thinking_tokens || 0));
+        var parts = [tot.toLocaleString("ru-RU") + " ток"];
+        if (typeof u.thinking_tokens === "number" && u.thinking_tokens > 0) parts.push("разм. " + u.thinking_tokens.toLocaleString("ru-RU"));
+        if (typeof u.batch_size === "number" && u.batch_size > 1) parts.push("доля 1/" + u.batch_size);
+        return parts.join(", ");
+      }
+
+      function usageTooltip(u) {
+        if (!u || !u.measured) return "Токены не зафиксированы у старой записи (⊥)";
+        var xs = [];
+        if (typeof u.input_tokens === "number") xs.push("вход: " + u.input_tokens);
+        if (typeof u.output_tokens === "number") xs.push("выход: " + u.output_tokens);
+        if (typeof u.thinking_tokens === "number") xs.push("размышление: " + u.thinking_tokens);
+        if (typeof u.total_tokens === "number") xs.push("всего: " + u.total_tokens);
+        if (typeof u.batch_size === "number" && u.batch_size > 1) xs.push("доля батча из " + u.batch_size);
+        return xs.join(", ");
+      }
+
+      function paintCardLlmTrace(itemKey, itemObj, cardEl) {
+        var box = cardEl.querySelector(".card-llm-trace");
+        if (!box) return;
+        box.innerHTML = "";
+        var base = (itemObj && Array.isArray(itemObj.llm_provenance)) ? itemObj.llm_provenance.slice() : [];
+        var extra = (state.sessionLlmByItem && state.sessionLlmByItem[itemKey]) || [];
+        var all = base.concat(extra);
+        box.classList.toggle("hidden", all.length === 0);
+        all.forEach(function (row) {
+          var chip = document.createElement("span");
+          chip.className = "llm-chip";
+          chip.textContent = roleLabel(row.role) + ": " + (row.model || "⊥") + ", " + fmtTokens(row.usage);
+          chip.title = usageTooltip(row.usage);
+          box.appendChild(chip);
+        });
+      }
+
+      function renderLlmSummary(page) {
+        if (!llmSummaryBar || !llmSummaryHead || !llmSummaryBody) return;
+        var sum = page && page.llm_summary;
+        if (!sum || !Array.isArray(sum.by_role_model)) {
+          llmSummaryBar.classList.add("hidden");
+          return;
+        }
+        if (sum.role_labels_ru) ROLE_LABELS = mergeObj(ROLE_LABELS, sum.role_labels_ru);
+        var liveActs = [];
+        entriesOf(state.sessionLlmByItem).forEach(function (kv) {
+          (kv[1] || []).forEach(function (r) { liveActs.push(r); });
+        });
+        var mActs = (sum.measured_acts || 0);
+        var uActs = (sum.unmeasured_acts || 0);
+        var mTok = (typeof sum.total_tokens === "number") ? sum.total_tokens : 0;
+        var merged = {};
+        sum.by_role_model.forEach(function (r) {
+          var k = r.role + "|" + r.model;
+          merged[k] = mergeObj(r);
+        });
+        liveActs.forEach(function (r) {
+          var k = r.role + "|" + r.model;
+          var b = merged[k] || { role: r.role, model: r.model, acts: 0, measured_acts: 0, unmeasured_acts: 0, total_tokens: 0, thinking_tokens: 0 };
+          b.acts += 1;
+          if (r.usage && r.usage.measured) {
+            var t = r.usage.total_tokens || 0;
+            b.measured_acts += 1;
+            b.total_tokens += t;
+            b.thinking_tokens = (b.thinking_tokens || 0) + (r.usage.thinking_tokens || 0);
+            mActs += 1;
+            mTok += t;
+          } else {
+            b.unmeasured_acts += 1;
+            uActs += 1;
+          }
+          merged[k] = b;
+        });
+        var headParts = [];
+        if (mActs > 0) headParts.push(mTok.toLocaleString("ru-RU") + " ток (" + mActs + " изм.)");
+        else headParts.push("токены ⊥");
+        if (uActs > 0) headParts.push(uActs + " до учёта (⊥)");
+        llmSummaryHead.textContent = "Модели и токены: " + headParts.join(", ");
+        llmSummaryBody.innerHTML = "";
+        entriesOf(merged).map(function (kv) { return kv[1]; }).sort(function (a, b) {
+          return (b.total_tokens - a.total_tokens) || (b.acts - a.acts);
+        }).forEach(function (r) {
+          var div = document.createElement("div");
+          div.className = "llm-summary-row";
+          var strong = document.createElement("strong");
+          strong.textContent = roleLabel(r.role) + " (" + r.model + ")";
+          var meta = document.createElement("span");
+          var tokStr = r.measured_acts > 0
+            ? (r.total_tokens.toLocaleString("ru-RU") + " ток" + (r.thinking_tokens > 0 ? " (разм. " + r.thinking_tokens.toLocaleString("ru-RU") + ")" : ""))
+            : "токены ⊥";
+          meta.textContent = "вызовов: " + r.acts + ", " + tokStr + (r.unmeasured_acts > 0 && r.measured_acts > 0 ? (", ⊥×" + r.unmeasured_acts) : "");
+          div.appendChild(strong);
+          div.appendChild(meta);
+          llmSummaryBody.appendChild(div);
+        });
+        llmSummaryBar.classList.remove("hidden");
+      }
       async function toggleRepublish(itemKey, selected, cardEl, lblEl) {
         state.workspace.items = state.workspace.items || {};
         var prev = state.workspace.items[itemKey] ? mergeObj(state.workspace.items[itemKey]) : null;
@@ -1111,10 +1278,20 @@
             paintCardContent(itemKey, effectiveDefaultProj(itemKey, state.defaultProjByItem[itemKey]), cardEl);
           }
           paintStudioDialogue(itemKey, cardEl);
+          state.sessionLlmByItem[itemKey] = (state.sessionLlmByItem[itemKey] || []).concat([{
+            role: "post_studio",
+            model: data.model || "",
+            contour: "interactive_edge",
+            usage: data.usage || { measured: false }
+          }]);
+          var itObj = (state.fullPage && state.fullPage.items || []).find(function (x) { return x.item_key === itemKey; });
+          paintCardLlmTrace(itemKey, itObj, cardEl);
+          renderLlmSummary(state.fullPage);
           saveSnapshot();
           if (sStat) {
             var ms = (typeof data.elapsed_ms === "number") ? (Math.round(data.elapsed_ms) + " мс") : "";
-            sStat.textContent = [data.model || "", ms].filter(Boolean).join(" · ");
+            var tok = data.usage ? fmtTokens(data.usage) : "";
+            sStat.textContent = [data.model || "", tok, ms].filter(Boolean).join(" · ");
             sStat.classList.toggle("hidden", !sStat.textContent);
           }
         } catch (err) {
@@ -1256,6 +1433,17 @@
           state.lazyCacheByItem[itemKey][ck] = data;
           state.activeLevelByItem[itemKey] = levelId;
           state.activeAccessByItem[itemKey] = acc;
+          if (!data.cache_hit && data.model && data.model !== "verbatim:evidence") {
+            state.sessionLlmByItem[itemKey] = (state.sessionLlmByItem[itemKey] || []).concat([{
+              role: "lazy_detail",
+              model: data.model,
+              contour: "interactive_edge",
+              usage: data.usage || { measured: false }
+            }]);
+            var itObj2 = (state.fullPage && state.fullPage.items || []).find(function (x) { return x.item_key === itemKey; });
+            paintCardLlmTrace(itemKey, itObj2, cardEl);
+            renderLlmSummary(state.fullPage);
+          }
           paintCardContent(itemKey, data, cardEl);
         } catch (err) {
           if (prov) prov.textContent = "Ошибка расчёта: " + err.message;
@@ -1356,7 +1544,8 @@
             : (activeAcc > 0
               ? (accLbl.toLowerCase() + " ×" + activeAcc + " · " + (proj.cache_hit ? "cache" : "live"))
               : (activeLv === DEFAULT_LEVEL ? "default" : (proj.cache_hit ? "lazy · cache" : "lazy · live")));
-          prov.textContent = (proj.model ? proj.model + " · " : "") + mode;
+          var tokPart = (proj.usage && proj.usage.measured) ? (", " + fmtTokens(proj.usage)) : "";
+          prov.textContent = (proj.model ? proj.model + ", " : "") + mode + tokPart;
         }
       }
       function effectiveDefaultProj(itemKey, dp) {
@@ -1407,7 +1596,8 @@
           }
           if (t.model) {
             var md = document.createElement("span");
-            md.textContent = t.model;
+            md.textContent = t.model + (t.usage ? (" (" + fmtTokens(t.usage) + ")") : "");
+            if (t.usage) md.title = usageTooltip(t.usage);
             meta.appendChild(md);
           }
           if (t.ts) {
@@ -1667,6 +1857,11 @@
           dbar.appendChild(prov);
           card.appendChild(dbar);
 
+          var traceEl = document.createElement("div");
+          traceEl.className = "card-llm-trace hidden";
+          card.appendChild(traceEl);
+          paintCardLlmTrace(it.item_key, it, card);
+
           var studioBox = document.createElement("div");
           studioBox.className = "studio-box";
           var dlg = document.createElement("div");
@@ -1758,6 +1953,7 @@
         }
         if (data.post_studio && typeof data.post_studio === "object") STUDIO = data.post_studio;
         state.fullPage = data;
+        renderLlmSummary(data);
         if (!state.sort && data.sort) state.sort = data.sort;
         renderSortOrders(data.sort_orders || SORT_ORDERS, state.sort);
         applyLocalView();
